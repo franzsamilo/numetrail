@@ -51,7 +51,7 @@
     "type": "multiple-choice",
     "choices": ["\\{a, e\\}", "\\{a, b, c, d, e\\}", "\\{b, c, d\\}", "\\{a, e, i, o, u\\}"],
     "answer": "\\{a, e\\}",
-    "hint": "The vowels are a, e, i, o, u. Which of these appear in set D?",
+    "hint": "Recall which letters of the alphabet are vowels, then compare with the elements of D.",
     "explanation": "C = \\{a, e, i, o, u\\} and D = \\{a, b, c, d, e\\}. The elements common to both are a and e, so C \\cap D = \\{a, e\\}."
   },
   {
@@ -89,12 +89,12 @@
   {
     "id": "sets-009",
     "skill": "sets.subset",
-    "difficulty": 2,
+    "difficulty": 3,
     "prompt": "A = \\{1, 2\\} and B = \\{1, 2, 3, 4\\}. How many subsets of A are also subsets of B?",
     "type": "numeric",
     "answer": 4,
-    "hint": "List all subsets of A first: the empty set, \\{1\\}, \\{2\\}, and \\{1,2\\}. Are they all contained in B?",
-    "explanation": "The subsets of A are \\{\\}, \\{1\\}, \\{2\\}, and \\{1, 2\\}. Since A \\subseteq B, every subset of A is automatically a subset of B. So all 4 subsets of A are also subsets of B."
+    "hint": "A subset of A is any selection of elements from A, including the empty selection. Start by listing them systematically.",
+    "explanation": "List the subsets of A: \\emptyset, \\{1\\}, \\{2\\}, \\{1,2\\}. Check each against B = \\{1,2,3,4\\}: \\emptyset \\subseteq B (always true), \\{1\\} \\subseteq B (1 is in B), \\{2\\} \\subseteq B (2 is in B), \\{1,2\\} \\subseteq B (both 1 and 2 are in B). All 4 subsets qualify."
   },
   {
     "id": "sets-010",
