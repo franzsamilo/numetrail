@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:numetrail/core/content/content_loader.dart';
+import 'package:numetrail/core/types/skill_tag.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -55,6 +56,36 @@ void main() {
     test('rootBundle is available in test environment', () {
       // Confirm TestWidgetsFlutterBinding set up the channel correctly.
       expect(rootBundle, isNotNull);
+    });
+
+    test('loads level 1 from assets', () async {
+      await ContentLoader.instance.load();
+      final level = ContentLoader.instance.level(1);
+      expect(level, isNotNull);
+      expect(level!.name, 'The Sundered Sets');
+      expect(level.rooms, hasLength(6));
+      expect(level.rooms.firstWhere((r) => r.isStart).id, isNotEmpty);
+      expect(level.rooms.firstWhere((r) => r.isExit).id, isNotEmpty);
+    });
+
+    test('loads sets_grade7 pool from assets', () async {
+      await ContentLoader.instance.load();
+      final pool = ContentLoader.instance.problemPool('sets_grade7');
+      expect(pool, hasLength(10));
+      expect(pool.map((p) => p.skill).toSet(), {
+        SkillTag.setsUnion,
+        SkillTag.setsIntersection,
+        SkillTag.setsDifference,
+        SkillTag.setsSubset,
+      });
+    });
+
+    test('all multiple-choice problems have answer in choices', () async {
+      await ContentLoader.instance.load();
+      final pool = ContentLoader.instance.problemPool('sets_grade7');
+      for (final p in pool.where((p) => p.type == 'multiple-choice')) {
+        expect(p.choices, contains(p.answer));
+      }
     });
   });
 }

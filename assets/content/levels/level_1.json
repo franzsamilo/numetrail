@@ -1,0 +1,15 @@
+{
+  "id": 1,
+  "name": "The Sundered Sets",
+  "topic": "sets",
+  "glyph": "⊆",
+  "problemPool": "sets_grade7",
+  "rooms": [
+    { "id": "r1", "x": 120, "y": 360, "isStart": true,  "exits": ["r2", "r3"] },
+    { "id": "r2", "x": 320, "y": 180, "exits": ["r4"] },
+    { "id": "r3", "x": 320, "y": 520, "exits": ["r4", "r5"] },
+    { "id": "r4", "x": 540, "y": 300, "exits": ["r6"] },
+    { "id": "r5", "x": 560, "y": 560, "exits": ["r6"] },
+    { "id": "r6", "x": 820, "y": 380, "isExit": true,  "exits": [] }
+  ]
+}

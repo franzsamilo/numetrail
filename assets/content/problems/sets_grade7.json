@@ -1,0 +1,110 @@
+[
+  {
+    "id": "sets-001",
+    "skill": "sets.union",
+    "difficulty": 1,
+    "prompt": "If A = \\{1, 2, 3\\} and B = \\{3, 4, 5\\}, what is A \\cup B?",
+    "type": "multiple-choice",
+    "choices": ["\\{1, 2, 3, 4, 5\\}", "\\{3\\}", "\\{1, 2\\}", "\\{4, 5\\}"],
+    "answer": "\\{1, 2, 3, 4, 5\\}",
+    "hint": "Union combines all unique elements from both sets.",
+    "explanation": "A \\cup B contains every element that is in A, in B, or in both. Since 3 appears in both, it is listed only once, giving \\{1, 2, 3, 4, 5\\}."
+  },
+  {
+    "id": "sets-002",
+    "skill": "sets.union",
+    "difficulty": 2,
+    "prompt": "Let P = \\{a, b, c, d\\} and Q = \\{b, d, e, f\\}. How many elements does P \\cup Q have?",
+    "type": "multiple-choice",
+    "choices": ["4", "6", "2", "8"],
+    "answer": "6",
+    "hint": "Count each unique element across both sets exactly once.",
+    "explanation": "P \\cup Q = \\{a, b, c, d, e, f\\}. Elements b and d appear in both sets but are counted once each, giving 6 elements in total."
+  },
+  {
+    "id": "sets-003",
+    "skill": "sets.union",
+    "difficulty": 3,
+    "prompt": "Sets X = \\{x \\mid x \\text{ is an even number}, 1 \\leq x \\leq 10\\} and Y = \\{x \\mid x \\text{ is a multiple of } 3, 1 \\leq x \\leq 10\\}. List X \\cup Y.",
+    "type": "multiple-choice",
+    "choices": ["\\{2, 3, 4, 6, 8, 9, 10\\}", "\\{6\\}", "\\{2, 4, 6, 8, 10\\}", "\\{3, 6, 9\\}"],
+    "answer": "\\{2, 3, 4, 6, 8, 9, 10\\}",
+    "hint": "X contains even numbers 2–10; Y contains multiples of 3 up to 10. Combine without repeating.",
+    "explanation": "X = \\{2, 4, 6, 8, 10\\} and Y = \\{3, 6, 9\\}. Their union is every element in either set: \\{2, 3, 4, 6, 8, 9, 10\\}. Note that 6 appears in both but is listed once."
+  },
+  {
+    "id": "sets-004",
+    "skill": "sets.intersection",
+    "difficulty": 1,
+    "prompt": "If A = \\{1, 2, 3, 4\\} and B = \\{3, 4, 5, 6\\}, what is A \\cap B?",
+    "type": "multiple-choice",
+    "choices": ["\\{3, 4\\}", "\\{1, 2, 5, 6\\}", "\\{1, 2, 3, 4, 5, 6\\}", "\\{1, 2\\}"],
+    "answer": "\\{3, 4\\}",
+    "hint": "Intersection keeps only the elements that appear in both sets.",
+    "explanation": "A \\cap B contains only the elements found in both A and B. Both sets contain 3 and 4, so A \\cap B = \\{3, 4\\}."
+  },
+  {
+    "id": "sets-005",
+    "skill": "sets.intersection",
+    "difficulty": 1,
+    "prompt": "C = \\{vowels in the English alphabet\\} and D = \\{a, b, c, d, e\\}. What is C \\cap D?",
+    "type": "multiple-choice",
+    "choices": ["\\{a, e\\}", "\\{a, b, c, d, e\\}", "\\{b, c, d\\}", "\\{a, e, i, o, u\\}"],
+    "answer": "\\{a, e\\}",
+    "hint": "The vowels are a, e, i, o, u. Which of these appear in set D?",
+    "explanation": "C = \\{a, e, i, o, u\\} and D = \\{a, b, c, d, e\\}. The elements common to both are a and e, so C \\cap D = \\{a, e\\}."
+  },
+  {
+    "id": "sets-006",
+    "skill": "sets.intersection",
+    "difficulty": 2,
+    "prompt": "Set M = \\{2, 4, 6, 8, 10, 12\\} and set N = \\{3, 6, 9, 12, 15\\}. How many elements are in M \\cap N?",
+    "type": "numeric",
+    "answer": 2,
+    "hint": "List the elements that appear in both M and N.",
+    "explanation": "M \\cap N = \\{6, 12\\} because 6 and 12 are the only numbers that appear in both sets. Therefore M \\cap N has 2 elements."
+  },
+  {
+    "id": "sets-007",
+    "skill": "sets.difference",
+    "difficulty": 1,
+    "prompt": "If A = \\{1, 2, 3, 4, 5\\} and B = \\{3, 4, 5, 6, 7\\}, what is A \\setminus B?",
+    "type": "multiple-choice",
+    "choices": ["\\{1, 2\\}", "\\{6, 7\\}", "\\{3, 4, 5\\}", "\\{1, 2, 6, 7\\}"],
+    "answer": "\\{1, 2\\}",
+    "hint": "A minus B keeps elements of A that are not in B.",
+    "explanation": "A \\setminus B contains elements that are in A but not in B. From A = \\{1, 2, 3, 4, 5\\}, removing the elements also in B (3, 4, 5) leaves \\{1, 2\\}."
+  },
+  {
+    "id": "sets-008",
+    "skill": "sets.difference",
+    "difficulty": 1,
+    "prompt": "P = \\{a, e, i, o, u\\} and Q = \\{a, b, c, d, e\\}. What is Q \\setminus P?",
+    "type": "multiple-choice",
+    "choices": ["\\{b, c, d\\}", "\\{a, e\\}", "\\{i, o, u\\}", "\\{a, b, c, d, e\\}"],
+    "answer": "\\{b, c, d\\}",
+    "hint": "Remove from Q any elements that also appear in P.",
+    "explanation": "Q \\setminus P removes from Q the elements it shares with P. Q = \\{a, b, c, d, e\\} shares a and e with P, so removing them gives \\{b, c, d\\}."
+  },
+  {
+    "id": "sets-009",
+    "skill": "sets.subset",
+    "difficulty": 2,
+    "prompt": "A = \\{1, 2\\} and B = \\{1, 2, 3, 4\\}. How many subsets of A are also subsets of B?",
+    "type": "numeric",
+    "answer": 4,
+    "hint": "List all subsets of A first: the empty set, \\{1\\}, \\{2\\}, and \\{1,2\\}. Are they all contained in B?",
+    "explanation": "The subsets of A are \\{\\}, \\{1\\}, \\{2\\}, and \\{1, 2\\}. Since A \\subseteq B, every subset of A is automatically a subset of B. So all 4 subsets of A are also subsets of B."
+  },
+  {
+    "id": "sets-010",
+    "skill": "sets.subset",
+    "difficulty": 3,
+    "prompt": "Given A = \\{2, 4\\}, B = \\{1, 2, 3, 4, 5\\}, and C = \\{2, 6, 8\\}, which statement is TRUE?",
+    "type": "multiple-choice",
+    "choices": ["A \\subseteq B", "C \\subseteq B", "B \\subseteq A", "A \\subseteq C"],
+    "answer": "A \\subseteq B",
+    "hint": "Check each option: every element of the left set must appear in the right set.",
+    "explanation": "A = \\{2, 4\\} and B = \\{1, 2, 3, 4, 5\\}: both 2 and 4 are in B, so A \\subseteq B is true. C \\subseteq B is false because 6 \\notin B. B \\subseteq A is false because B has many elements not in A. A \\subseteq C is false because 4 \\notin C = \\{2, 6, 8\\}."
+  }
+]
