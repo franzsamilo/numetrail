@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'app/router.dart';
 import 'app/theme.dart';
 import 'core/storage/hive_setup.dart';
 import 'design/colors.dart';
-import 'features/demo/primitives_demo_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -26,11 +26,11 @@ class NumetrailApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       title: 'Numetrail',
       debugShowCheckedModeBanner: false,
       theme: buildCodexTheme(),
-      home: const PrimitivesDemoScreen(),
+      routerConfig: goRouter,
     );
   }
 }
