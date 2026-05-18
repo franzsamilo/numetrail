@@ -13,7 +13,7 @@ class ContentLoader {
   final Map<int, Level> _levels = {};
   final Map<String, List<Problem>> _pools = {};
 
-  bool _loaded = false;
+  Future<void>? _loadFuture;
 
   static const List<String> _poolNames = [
     'sets_grade7',
@@ -23,9 +23,11 @@ class ContentLoader {
     'measurement_grade7',
   ];
 
-  Future<void> load() async {
-    if (_loaded) return;
+  Future<void> load() {
+    return _loadFuture ??= _doLoad();
+  }
 
+  Future<void> _doLoad() async {
     // Load levels 1–5, silently skipping any that are missing.
     for (int i = 1; i <= 5; i++) {
       final path = 'assets/content/levels/level_$i.json';
@@ -56,8 +58,6 @@ class ContentLoader {
     if (kDebugMode) {
       _validate();
     }
-
-    _loaded = true;
   }
 
   Level? level(int id) => _levels[id];

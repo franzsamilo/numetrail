@@ -32,12 +32,14 @@ class PlayerState {
     );
   }
 
+  static const Object _absent = Object();
+
   PlayerState copyWith({
     String? name,
     List<String>? glyphsCollected,
     List<int>? levelsCompleted,
-    int? preTestScore,
-    int? postTestScore,
+    Object? preTestScore = _absent,
+    Object? postTestScore = _absent,
     List<Echo>? echoes,
     List<AttemptLog>? stats,
   }) {
@@ -45,8 +47,12 @@ class PlayerState {
       name: name ?? this.name,
       glyphsCollected: glyphsCollected ?? this.glyphsCollected,
       levelsCompleted: levelsCompleted ?? this.levelsCompleted,
-      preTestScore: preTestScore ?? this.preTestScore,
-      postTestScore: postTestScore ?? this.postTestScore,
+      preTestScore: identical(preTestScore, _absent)
+          ? this.preTestScore
+          : preTestScore as int?,
+      postTestScore: identical(postTestScore, _absent)
+          ? this.postTestScore
+          : postTestScore as int?,
       echoes: echoes ?? this.echoes,
       stats: stats ?? this.stats,
     );
@@ -54,19 +60,21 @@ class PlayerState {
 
   factory PlayerState.fromJson(Map<String, dynamic> json) {
     return PlayerState(
-      name: json['name'] as String,
-      glyphsCollected: (json['glyphsCollected'] as List<dynamic>)
-          .map((e) => e as String)
-          .toList(),
-      levelsCompleted: (json['levelsCompleted'] as List<dynamic>)
-          .map((e) => e as int)
-          .toList(),
+      name: json['name'] as String? ?? '',
+      glyphsCollected:
+          ((json['glyphsCollected'] as List<dynamic>?) ?? const <dynamic>[])
+              .map((e) => e as String)
+              .toList(),
+      levelsCompleted:
+          ((json['levelsCompleted'] as List<dynamic>?) ?? const <dynamic>[])
+              .map((e) => e as int)
+              .toList(),
       preTestScore: json['preTestScore'] as int?,
       postTestScore: json['postTestScore'] as int?,
-      echoes: (json['echoes'] as List<dynamic>)
+      echoes: ((json['echoes'] as List<dynamic>?) ?? const <dynamic>[])
           .map((e) => Echo.fromJson(e as Map<String, dynamic>))
           .toList(),
-      stats: (json['stats'] as List<dynamic>)
+      stats: ((json['stats'] as List<dynamic>?) ?? const <dynamic>[])
           .map((e) => AttemptLog.fromJson(e as Map<String, dynamic>))
           .toList(),
     );

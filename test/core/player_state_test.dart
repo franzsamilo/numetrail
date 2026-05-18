@@ -104,5 +104,31 @@ void main() {
       expect(restored.preTestScore, isNull);
       expect(restored.postTestScore, isNull);
     });
+
+    test('copyWith can clear nullable scores by passing null', () {
+      final s = PlayerState(
+        name: 'a',
+        glyphsCollected: const [],
+        levelsCompleted: const [],
+        preTestScore: 80,
+        postTestScore: 92,
+        echoes: const [],
+        stats: const [],
+      );
+      final cleared = s.copyWith(preTestScore: null, postTestScore: null);
+      expect(cleared.preTestScore, isNull);
+      expect(cleared.postTestScore, isNull);
+    });
+
+    test('fromJson tolerates missing list fields', () {
+      final s = PlayerState.fromJson(<String, dynamic>{'name': 'partial'});
+      expect(s.name, 'partial');
+      expect(s.glyphsCollected, isEmpty);
+      expect(s.levelsCompleted, isEmpty);
+      expect(s.echoes, isEmpty);
+      expect(s.stats, isEmpty);
+      expect(s.preTestScore, isNull);
+      expect(s.postTestScore, isNull);
+    });
   });
 }
