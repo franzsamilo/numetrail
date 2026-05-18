@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -86,5 +87,20 @@ void main() {
       c.read(statsProvider.notifier).append(_makeLog(problemId: 'p$i'));
     }
     expect(c.read(statsProvider), hasLength(5));
+  });
+
+  test('build() skips corrupt entries instead of failing whole load', () async {
+    // Write one corrupt entry and one valid entry directly into the box.
+    final box = Hive.box<String>('stats');
+    await box.add('{"this":"is not an attempt log"}');
+    await box.add(jsonEncode(_makeLog(problemId: 'valid').toJson()));
+
+    // A new container re-runs build() against the populated box.
+    final c = makeContainer();
+    addTearDown(c.dispose);
+
+    // Only the valid entry should survive; the corrupt one is silently skipped.
+    expect(c.read(statsProvider), hasLength(1));
+    expect(c.read(statsProvider).first.problemId, 'valid');
   });
 }

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive/hive.dart';
 
@@ -13,9 +14,13 @@ class PlayerNotifier extends Notifier<PlayerState> {
   PlayerState build() {
     _box = Hive.box<String>('player');
     final raw = _box.get('state');
-    return raw != null
-        ? PlayerState.fromJson(jsonDecode(raw) as Map<String, dynamic>)
-        : PlayerState.initial();
+    if (raw == null) return PlayerState.initial();
+    try {
+      return PlayerState.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+    } catch (e, st) {
+      debugPrint('[PlayerNotifier] corrupt state — resetting. $e\n$st');
+      return PlayerState.initial();
+    }
   }
 
   // ---------------------------------------------------------------------------
@@ -82,7 +87,11 @@ class PlayerNotifier extends Notifier<PlayerState> {
   // ---------------------------------------------------------------------------
 
   void _persist() {
-    _box.put('state', jsonEncode(state.toJson()));
+    _box.put('state', jsonEncode(state.toJson())).catchError(
+      (Object e, StackTrace st) {
+        debugPrint('[PlayerNotifier] persist failed: $e\n$st');
+      },
+    );
   }
 }
 

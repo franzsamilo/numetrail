@@ -1,10 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:numetrail/core/types/attempt_log.dart';
 import 'package:numetrail/core/types/echo.dart';
 import 'package:numetrail/core/types/player_state.dart';
-import 'package:numetrail/core/types/skill_tag.dart';
 
 void main() {
   group('PlayerState', () {
@@ -17,7 +15,6 @@ void main() {
       expect(state.preTestScore, isNull);
       expect(state.postTestScore, isNull);
       expect(state.echoes, isEmpty);
-      expect(state.stats, isEmpty);
     });
 
     test('copyWith only mutates the fields that are passed', () {
@@ -35,7 +32,6 @@ void main() {
       expect(updated.preTestScore, original.preTestScore);
       expect(updated.postTestScore, original.postTestScore);
       expect(updated.echoes, original.echoes);
-      expect(updated.stats, original.stats);
     });
 
     test('copyWith does not mutate the original', () {
@@ -45,22 +41,12 @@ void main() {
       expect(original.name, '');
     });
 
-    test('full JSON round-trip with one Echo and one AttemptLog', () {
+    test('full JSON round-trip with one Echo', () {
       final echo = Echo(
         problemId: 'sets-001',
         attemptedAt: 1716000000,
         wrongAnswer: '{1,2,3}',
         reviewed: false,
-      );
-
-      final log = const AttemptLog(
-        levelId: 1,
-        problemId: 'sets-001',
-        skill: SkillTag.setsUnion,
-        correct: false,
-        timeMs: 4200,
-        rankAtTime: 2,
-        timestamp: 1716000000,
       );
 
       final state = PlayerState(
@@ -70,7 +56,6 @@ void main() {
         preTestScore: 12,
         postTestScore: 18,
         echoes: [echo],
-        stats: [log],
       );
 
       final json =
@@ -87,12 +72,31 @@ void main() {
       expect(restored.echoes.first.problemId, echo.problemId);
       expect(restored.echoes.first.wrongAnswer, echo.wrongAnswer);
       expect(restored.echoes.first.reviewed, echo.reviewed);
+    });
 
-      expect(restored.stats, hasLength(1));
-      expect(restored.stats.first.levelId, log.levelId);
-      expect(restored.stats.first.skill, log.skill);
-      expect(restored.stats.first.correct, log.correct);
-      expect(restored.stats.first.timeMs, log.timeMs);
+    test('fromJson silently ignores legacy stats key', () {
+      // Old persisted JSON may contain a "stats" key; it should be ignored
+      // gracefully now that stats live in StatsNotifier.
+      final json = <String, dynamic>{
+        'name': 'Legacy',
+        'glyphsCollected': <dynamic>[],
+        'levelsCompleted': <dynamic>[],
+        'echoes': <dynamic>[],
+        'stats': [
+          {
+            'levelId': 1,
+            'problemId': 'p1',
+            'skill': 'sets.union',
+            'correct': true,
+            'timeMs': 1000,
+            'rankAtTime': 1,
+            'timestamp': 1000000,
+          }
+        ],
+      };
+      final restored = PlayerState.fromJson(json);
+      expect(restored.name, 'Legacy');
+      expect(restored.echoes, isEmpty);
     });
 
     test('null test scores survive a round-trip', () {
@@ -113,7 +117,6 @@ void main() {
         preTestScore: 80,
         postTestScore: 92,
         echoes: const [],
-        stats: const [],
       );
       final cleared = s.copyWith(preTestScore: null, postTestScore: null);
       expect(cleared.preTestScore, isNull);
@@ -126,7 +129,6 @@ void main() {
       expect(s.glyphsCollected, isEmpty);
       expect(s.levelsCompleted, isEmpty);
       expect(s.echoes, isEmpty);
-      expect(s.stats, isEmpty);
       expect(s.preTestScore, isNull);
       expect(s.postTestScore, isNull);
     });

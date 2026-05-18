@@ -42,7 +42,6 @@ void main() {
     expect(s.preTestScore, isNull);
     expect(s.postTestScore, isNull);
     expect(s.echoes, isEmpty);
-    expect(s.stats, isEmpty);
   });
 
   test('setName updates state and persists across containers', () {

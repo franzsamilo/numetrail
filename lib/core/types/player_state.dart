@@ -1,5 +1,4 @@
 import 'echo.dart';
-import 'attempt_log.dart';
 
 class PlayerState {
   final String name;
@@ -8,7 +7,6 @@ class PlayerState {
   final int? preTestScore;
   final int? postTestScore;
   final List<Echo> echoes;
-  final List<AttemptLog> stats;
 
   const PlayerState({
     required this.name,
@@ -17,7 +15,6 @@ class PlayerState {
     this.preTestScore,
     this.postTestScore,
     required this.echoes,
-    required this.stats,
   });
 
   factory PlayerState.initial() {
@@ -28,7 +25,6 @@ class PlayerState {
       preTestScore: null,
       postTestScore: null,
       echoes: [],
-      stats: [],
     );
   }
 
@@ -41,7 +37,6 @@ class PlayerState {
     Object? preTestScore = _absent,
     Object? postTestScore = _absent,
     List<Echo>? echoes,
-    List<AttemptLog>? stats,
   }) {
     return PlayerState(
       name: name ?? this.name,
@@ -54,7 +49,6 @@ class PlayerState {
           ? this.postTestScore
           : postTestScore as int?,
       echoes: echoes ?? this.echoes,
-      stats: stats ?? this.stats,
     );
   }
 
@@ -74,9 +68,7 @@ class PlayerState {
       echoes: ((json['echoes'] as List<dynamic>?) ?? const <dynamic>[])
           .map((e) => Echo.fromJson(e as Map<String, dynamic>))
           .toList(),
-      stats: ((json['stats'] as List<dynamic>?) ?? const <dynamic>[])
-          .map((e) => AttemptLog.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      // 'stats' key is intentionally ignored — stats live in StatsNotifier.
     );
   }
 
@@ -88,7 +80,6 @@ class PlayerState {
       'preTestScore': preTestScore,
       'postTestScore': postTestScore,
       'echoes': echoes.map((e) => e.toJson()).toList(),
-      'stats': stats.map((s) => s.toJson()).toList(),
     };
   }
 }

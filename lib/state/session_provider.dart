@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive/hive.dart';
 
@@ -102,9 +103,13 @@ class SessionNotifier extends Notifier<SessionState> {
   SessionState build() {
     _box = Hive.box<String>('session');
     final raw = _box.get('state');
-    return raw != null
-        ? SessionState.fromJson(jsonDecode(raw) as Map<String, dynamic>)
-        : SessionState.empty();
+    if (raw == null) return SessionState.empty();
+    try {
+      return SessionState.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+    } catch (e, st) {
+      debugPrint('[SessionNotifier] corrupt state — resetting. $e\n$st');
+      return SessionState.empty();
+    }
   }
 
   // ---------------------------------------------------------------------------
@@ -188,7 +193,11 @@ class SessionNotifier extends Notifier<SessionState> {
   // ---------------------------------------------------------------------------
 
   void _persist() {
-    _box.put('state', jsonEncode(state.toJson()));
+    _box.put('state', jsonEncode(state.toJson())).catchError(
+      (Object e, StackTrace st) {
+        debugPrint('[SessionNotifier] persist failed: $e\n$st');
+      },
+    );
   }
 }
 
