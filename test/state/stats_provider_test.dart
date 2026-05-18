@@ -69,11 +69,16 @@ void main() {
         containsAll(['pA', 'pB']));
   });
 
-  test('clearAll resets to empty and persists', () {
+  test('clearAll resets to empty and persists', () async {
     final c1 = makeContainer();
     c1.read(statsProvider.notifier).append(_makeLog());
     c1.read(statsProvider.notifier).clearAll();
     c1.dispose();
+
+    // Close and reopen the box to confirm the cleared state was actually written
+    // to storage, not just reflected in memory.
+    await Hive.close();
+    await Hive.openBox<String>('stats');
 
     final c2 = makeContainer();
     addTearDown(c2.dispose);
