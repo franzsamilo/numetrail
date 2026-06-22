@@ -29,8 +29,7 @@ void main() {
     await tmpDir.delete(recursive: true);
   });
 
-  ProviderContainer makeContainer() =>
-      ProviderContainer(overrides: []);
+  ProviderContainer makeContainer() => ProviderContainer(overrides: []);
 
   test('initial state equals PlayerState.initial()', () {
     final c = makeContainer();
@@ -117,7 +116,42 @@ void main() {
     addTearDown(c.dispose);
     c.read(playerProvider.notifier).setName('Roundtrip');
     final raw = box.get('state')!;
-    final decoded = PlayerState.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+    final decoded =
+        PlayerState.fromJson(jsonDecode(raw) as Map<String, dynamic>);
     expect(decoded.name, 'Roundtrip');
+  });
+
+  test('recordSprintResult marks the run complete and stores best time', () {
+    final c = makeContainer();
+    addTearDown(c.dispose);
+    c
+        .read(playerProvider.notifier)
+        .recordSprintResult(111, 5400, completed: true);
+    expect(c.read(playerProvider).levelsCompleted, contains(111));
+    expect(c.read(playerProvider).bestSprintMs['111'], 5400);
+  });
+
+  test('recordSprintResult keeps the faster time on a repeat run', () {
+    final c = makeContainer();
+    addTearDown(c.dispose);
+    final n = c.read(playerProvider.notifier);
+    n.recordSprintResult(111, 5400, completed: true);
+    n.recordSprintResult(111, 7000, completed: true); // slower — ignored
+    n.recordSprintResult(111, 3200, completed: true); // faster — kept
+    expect(c.read(playerProvider).bestSprintMs['111'], 3200);
+    expect(
+      c.read(playerProvider).levelsCompleted.where((e) => e == 111).length,
+      1,
+    );
+  });
+
+  test('recordSprintResult with completed:false is a no-op', () {
+    final c = makeContainer();
+    addTearDown(c.dispose);
+    c
+        .read(playerProvider.notifier)
+        .recordSprintResult(112, 9000, completed: false);
+    expect(c.read(playerProvider).levelsCompleted, isEmpty);
+    expect(c.read(playerProvider).bestSprintMs, isEmpty);
   });
 }

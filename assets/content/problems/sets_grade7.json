@@ -106,5 +106,111 @@
     "answer": "A \\subseteq B",
     "hint": "Check each option: every element of the left set must appear in the right set.",
     "explanation": "A = \\{2, 4\\} and B = \\{1, 2, 3, 4, 5\\}: both 2 and 4 are in B, so A \\subseteq B is true. C \\subseteq B is false because 6 \\notin B. B \\subseteq A is false because B has many elements not in A. A \\subseteq C is false because 4 \\notin C = \\{2, 6, 8\\}."
+  },
+  {
+    "id": "sets-011",
+    "skill": "sets.union",
+    "difficulty": 1,
+    "prompt": "If A = \\{2, 4, 6\\} and B = \\{1, 3, 5\\}, what is A \\cup B?",
+    "type": "multiple-choice",
+    "choices": ["\\{\\}", "\\{1, 2, 3, 4, 5, 6\\}", "\\{2, 4, 6\\}", "\\{1, 3, 5\\}"],
+    "answer": "\\{1, 2, 3, 4, 5, 6\\}",
+    "hint": "Union combines every element from both sets.",
+    "explanation": "A \\cup B = \\{1, 2, 3, 4, 5, 6\\}. The two sets share no elements, so the union is just every element from each. The result has 6 elements."
+  },
+  {
+    "id": "sets-012",
+    "skill": "sets.intersection",
+    "difficulty": 2,
+    "prompt": "Let A = \\{x \\mid x \\text{ is a prime number}, 1 \\leq x \\leq 10\\} and B = \\{2, 3, 5, 9\\}. What is A \\cap B?",
+    "type": "multiple-choice",
+    "choices": ["\\{2, 3, 5\\}", "\\{2, 3, 5, 7\\}", "\\{9\\}", "\\{2, 3, 5, 9\\}"],
+    "answer": "\\{2, 3, 5\\}",
+    "hint": "List the primes from 1 to 10 first, then keep only the ones also in B.",
+    "explanation": "Primes between 1 and 10 are A = \\{2, 3, 5, 7\\}. Compare with B = \\{2, 3, 5, 9\\}. The elements in both sets are \\{2, 3, 5\\}. (9 is not prime, so it's not in A; 7 is not in B.)"
+  },
+  {
+    "id": "sets-013",
+    "skill": "sets.difference",
+    "difficulty": 2,
+    "prompt": "If U = \\{1, 2, 3, 4, 5, 6, 7, 8\\} and A = \\{2, 4, 6, 8\\}, what is U \\setminus A?",
+    "type": "multiple-choice",
+    "choices": ["\\{2, 4, 6, 8\\}", "\\{1, 3, 5, 7\\}", "\\{1, 2, 3, 4\\}", "\\{5, 6, 7, 8\\}"],
+    "answer": "\\{1, 3, 5, 7\\}",
+    "hint": "Remove from U every element that appears in A.",
+    "explanation": "U \\setminus A keeps the elements of U that are not in A. A holds the even numbers \\{2, 4, 6, 8\\}; removing those leaves the odd numbers \\{1, 3, 5, 7\\}."
+  },
+  {
+    "id": "sets-014",
+    "skill": "sets.subset",
+    "difficulty": 2,
+    "prompt": "How many subsets does the set \\{a, b, c\\} have?",
+    "type": "numeric",
+    "answer": 8,
+    "hint": "A set with n elements has 2^n subsets. Here n = 3.",
+    "explanation": "A set with n elements has 2^n subsets. For \\{a, b, c\\} that's 2^3 = 8. The subsets are \\emptyset, \\{a\\}, \\{b\\}, \\{c\\}, \\{a,b\\}, \\{a,c\\}, \\{b,c\\}, \\{a,b,c\\}."
+  },
+  {
+    "id": "sets-015",
+    "skill": "sets.union",
+    "difficulty": 3,
+    "prompt": "Sets A and B have 7 and 5 elements respectively. They share 2 elements. How many elements does A \\cup B have?",
+    "type": "numeric",
+    "answer": 10,
+    "hint": "Inclusion-exclusion: \\lvert A \\cup B \\rvert = \\lvert A \\rvert + \\lvert B \\rvert - \\lvert A \\cap B \\rvert.",
+    "explanation": "Use the union rule: \\lvert A \\cup B \\rvert = \\lvert A \\rvert + \\lvert B \\rvert - \\lvert A \\cap B \\rvert = 7 + 5 - 2 = 10. Subtracting the shared 2 avoids double-counting them."
+  },
+  {
+    "id": "sets-016",
+    "skill": "sets.union",
+    "difficulty": 1,
+    "prompt": "Let A = \\{2, 5\\} and B = \\{5, 7\\}. What is A \\cup B?",
+    "type": "multiple-choice",
+    "choices": ["\\{2, 5, 7\\}", "\\{5\\}", "\\{2, 7\\}", "\\{2, 5, 5, 7\\}"],
+    "answer": "\\{2, 5, 7\\}",
+    "hint": "Union combines every element from both sets, but each unique element appears only once.",
+    "explanation": "A \\cup B = \\{2, 5, 7\\}. 5 is in both A and B but is listed once."
+  },
+  {
+    "id": "sets-017",
+    "skill": "sets.intersection",
+    "difficulty": 2,
+    "prompt": "Set A = \\{2, 4, 6, 8\\} and set B = \\{1, 2, 3, 4, 5\\}. How many elements are in A \\cap B?",
+    "type": "numeric",
+    "answer": 2,
+    "hint": "List the elements that appear in BOTH sets and count them.",
+    "explanation": "A \\cap B = \\{2, 4\\} because 2 and 4 are the only numbers in both A and B. That is 2 elements."
+  },
+  {
+    "id": "sets-018",
+    "skill": "sets.difference",
+    "difficulty": 2,
+    "prompt": "If P = \\{1, 2, 3, 4, 5\\} and Q = \\{2, 4\\}, what is P \\setminus Q?",
+    "type": "multiple-choice",
+    "choices": ["\\{1, 3, 5\\}", "\\{2, 4\\}", "\\{1, 2, 3, 4, 5\\}", "\\{\\}"],
+    "answer": "\\{1, 3, 5\\}",
+    "hint": "Remove from P any elements that also appear in Q.",
+    "explanation": "P \\setminus Q keeps the elements of P that are not in Q. Removing 2 and 4 (which appear in Q) leaves \\{1, 3, 5\\}."
+  },
+  {
+    "id": "sets-019",
+    "skill": "sets.intersection",
+    "difficulty": 3,
+    "prompt": "Let M = \\{x \\mid x \\text{ is a perfect square}, 1 \\leq x \\leq 25\\} and N = \\{x \\mid x \\text{ is even}, 1 \\leq x \\leq 10\\}. Find M \\cap N.",
+    "type": "multiple-choice",
+    "choices": ["\\{4\\}", "\\{1, 4, 9, 16, 25\\}", "\\{2, 4, 6, 8, 10\\}", "\\{4, 16\\}"],
+    "answer": "\\{4\\}",
+    "hint": "List perfect squares up to 25, then keep only those that are even and at most 10.",
+    "explanation": "M = \\{1, 4, 9, 16, 25\\} (perfect squares up to 25). N = \\{2, 4, 6, 8, 10\\} (evens up to 10). The only element in both is 4. So M \\cap N = \\{4\\}."
+  },
+  {
+    "id": "sets-020",
+    "skill": "sets.subset",
+    "difficulty": 3,
+    "prompt": "How many subsets does the set \\{a, b, c, d\\} have?",
+    "type": "numeric",
+    "answer": 16,
+    "hint": "A set with n elements has 2^n subsets. Here n = 4.",
+    "explanation": "A set with n elements has 2^n subsets, including the empty set and itself. For \\{a, b, c, d\\} that's 2^4 = 16 subsets."
   }
 ]

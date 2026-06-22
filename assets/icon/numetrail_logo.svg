@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Numetrail logo — Numi, the compass-diamond mascot.
+  Sky palette (lib/design/colors.dart):
+    canvas    #EEF4FA   sky background
+    coral     #3B82F6   bright blue (the CTA family)
+    coralDeep #1E40AF   deep blue lower half
+    saffron   #FCD34D   warm amber pips
+    slate     #0F172A   text / outline
+
+  Personality refresh:
+    – eyes lifted higher up the equator so Numi reads as alert, not droopy
+    – soft white shine on the upper-left of the diamond (sense of light)
+    – matching saffron pip on the south point so the compass reads N/S
+    – outline weight unchanged so the silhouette stays the icon's anchor
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Light sky canvas backdrop -->
+  <rect width="1024" height="1024" fill="#EEF4FA"/>
+
+  <!-- Blue upper half of the diamond -->
+  <path d="M 512 220 L 868 512 L 512 804 L 156 512 Z" fill="#3B82F6"/>
+  <!-- Deep-blue lower half -->
+  <path d="M 156 512 L 868 512 L 512 804 Z" fill="#1E40AF"/>
+
+  <!-- Specular shine — soft white highlight on the upper-left face for
+       a hint of dimension. Low opacity so it never competes with the
+       eyes or the outline. -->
+  <ellipse cx="370" cy="382" rx="86" ry="26"
+           fill="#FFFFFF" opacity="0.22"
+           transform="rotate(-32 370 382)"/>
+
+  <!-- Hairline equator -->
+  <line x1="232" y1="512" x2="792" y2="512"
+        stroke="#0F172A" stroke-width="6" opacity="0.35"/>
+
+  <!-- Slate outline around the diamond -->
+  <path d="M 512 220 L 868 512 L 512 804 L 156 512 Z"
+        fill="none" stroke="#0F172A" stroke-width="14"
+        stroke-linejoin="round" opacity="0.75"/>
+
+  <!-- Amber north-marker dot -->
+  <circle cx="512" cy="296" r="38" fill="#FCD34D"/>
+
+  <!-- Amber south-marker dot — smaller and muted so it reads as
+       a compass twin without stealing focus from the north pip. -->
+  <circle cx="512" cy="728" r="22" fill="#FCD34D" opacity="0.70"/>
+
+  <!-- Two minimal eye dots on the equator, lifted slightly so Numi
+       feels awake rather than weary. -->
+  <circle cx="440" cy="438" r="22" fill="#0F172A"/>
+  <circle cx="584" cy="438" r="22" fill="#0F172A"/>
+
+  <!-- Tiny catchlight in each eye — the smallest possible detail that
+       transforms a dot into a gaze. -->
+  <circle cx="446" cy="430" r="5" fill="#FFFFFF"/>
+  <circle cx="590" cy="430" r="5" fill="#FFFFFF"/>
+</svg>

@@ -1,0 +1,22 @@
+{
+  "id": 12,
+  "name": "River Rapids",
+  "topic": "add_subtract_medium",
+  "glyph": "±",
+  "problemPool": "basic_ops_grade7",
+  "groupId": "as",
+  "skillFilter": ["ops.add", "ops.subtract"],
+  "difficultyMin": 2,
+  "difficultyMax": 2,
+  "idPrefix": "ops-",
+  "canvas": { "width": 1650, "height": 1200 },
+  "rooms": [
+    {"id":"start","x":120,"y":600,"isStart":true,"exits":["j1"],"correctExit":"j1","altExit":{"dx":0,"dy":225},"decoy":{"dx":-90,"dy":45}},
+    {"id":"j1","x":300,"y":300,"exits":["j2"],"correctExit":"j2","altExit":{"dx":270,"dy":-45},"decoy":{"dx":-195,"dy":-60}},
+    {"id":"j2","x":480,"y":810,"exits":["j3"],"correctExit":"j3","altExit":{"dx":-225,"dy":45},"decoy":{"dx":60,"dy":195}},
+    {"id":"j3","x":810,"y":330,"exits":["j4"],"correctExit":"j4","altExit":{"dx":270,"dy":-45},"decoy":{"dx":-195,"dy":-75}},
+    {"id":"j4","x":990,"y":900,"exits":["j5"],"correctExit":"j5","altExit":{"dx":-225,"dy":45},"decoy":{"dx":60,"dy":195}},
+    {"id":"j5","x":1320,"y":360,"exits":["exit"],"correctExit":"exit","altExit":{"dx":270,"dy":-45},"decoy":{"dx":-195,"dy":-75}},
+    {"id":"exit","x":1530,"y":600,"isExit":true,"exits":[]}
+  ]
+}

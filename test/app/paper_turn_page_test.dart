@@ -113,9 +113,8 @@ void main() {
       // directly — no wrapping Transform widget should exist.
       // We check that there are no Transform widgets whose matrix is not
       // the identity (i.e., no perspective / rotateY applied).
-      final transforms = tester
-          .widgetList<Transform>(find.byType(Transform))
-          .toList();
+      final transforms =
+          tester.widgetList<Transform>(find.byType(Transform)).toList();
 
       final hasNonIdentityTransform = transforms.any((t) {
         final m = t.transform;

@@ -132,5 +132,30 @@ void main() {
       expect(s.preTestScore, isNull);
       expect(s.postTestScore, isNull);
     });
+
+    test('bestSprintMs defaults to empty and round-trips', () {
+      expect(PlayerState.initial().bestSprintMs, isEmpty);
+
+      final state = PlayerState(
+        name: 'Ana',
+        glyphsCollected: const [],
+        levelsCompleted: const [111],
+        echoes: const [],
+        bestSprintMs: const <String, int>{'111': 5400},
+      );
+      final restored = PlayerState.fromJson(
+          jsonDecode(jsonEncode(state.toJson())) as Map<String, dynamic>);
+      expect(restored.bestSprintMs, <String, int>{'111': 5400});
+      expect(restored.levelsCompleted, <int>[111]);
+    });
+
+    test('copyWith updates bestSprintMs without touching other fields', () {
+      final original = PlayerState.initial();
+      final updated =
+          original.copyWith(bestSprintMs: const <String, int>{'121': 8000});
+      expect(updated.bestSprintMs, <String, int>{'121': 8000});
+      expect(original.bestSprintMs, isEmpty);
+      expect(updated.name, original.name);
+    });
   });
 }

@@ -1,0 +1,219 @@
+[
+  {
+    "id": "mul-001",
+    "skill": "ops.multiply",
+    "difficulty": 1,
+    "prompt": "2 × 5 = ?",
+    "type": "numeric",
+    "answer": 10,
+    "hint": "Two groups of 5. Count by fives: 5, 10.",
+    "explanation": "Multiplying is making groups. 2 × 5 means two groups of 5. Count by fives: 5, then 10. So 2 × 5 = 10."
+  },
+  {
+    "id": "mul-002",
+    "skill": "ops.multiply",
+    "difficulty": 1,
+    "prompt": "4 × 3 = ?",
+    "type": "numeric",
+    "answer": 12,
+    "hint": "Four groups of 3. Count: 3, 6, 9, 12.",
+    "explanation": "4 × 3 means four groups of 3. Count by threes: 3, 6, 9, 12. So 4 × 3 = 12. It also works the other way: 3 × 4 = 12."
+  },
+  {
+    "id": "mul-003",
+    "skill": "ops.multiply",
+    "difficulty": 1,
+    "prompt": "5 × 6 = ?",
+    "type": "numeric",
+    "answer": 30,
+    "hint": "Five groups of 6, or six groups of 5. Count by 5s six times.",
+    "explanation": "5 × 6 = 30. Counting by fives: 5, 10, 15, 20, 25, 30 — six jumps. So 5 × 6 = 30."
+  },
+  {
+    "id": "mul-004",
+    "skill": "ops.multiply",
+    "difficulty": 1,
+    "prompt": "7 × 8 = ?",
+    "type": "numeric",
+    "answer": 56,
+    "hint": "A times table trick: 7 × 8 is right between 7 × 7 (49) and 7 × 9 (63).",
+    "explanation": "7 × 8 = 56. One way to remember: 5, 6, 7, 8 — fifty-six equals seven times eight. Or count by 7s eight times: 7, 14, 21, 28, 35, 42, 49, 56."
+  },
+  {
+    "id": "mul-005",
+    "skill": "ops.multiply",
+    "difficulty": 2,
+    "prompt": "9 × 6 = ?",
+    "type": "numeric",
+    "answer": 54,
+    "hint": "Nines trick: 9 × 6 = (10 × 6) − 6 = 60 − 6.",
+    "explanation": "9 × 6 = 54. Easy trick for nines: 10 × 6 = 60, then take one 6 away → 60 − 6 = 54."
+  },
+  {
+    "id": "mul-006",
+    "skill": "ops.multiply",
+    "difficulty": 2,
+    "prompt": "11 × 7 = ?",
+    "type": "numeric",
+    "answer": 77,
+    "hint": "Elevens trick: write the digit twice (7 → 77).",
+    "explanation": "For 11 × any single digit, just write that digit twice. 11 × 7 → 77. So 11 × 7 = 77."
+  },
+  {
+    "id": "mul-007",
+    "skill": "ops.multiply",
+    "difficulty": 2,
+    "prompt": "What is 13 × 4?",
+    "type": "multiple-choice",
+    "choices": ["42", "48", "52", "56"],
+    "answer": "52",
+    "hint": "Split 13 into 10 + 3. Then 10×4 = 40 and 3×4 = 12. Add them.",
+    "explanation": "13 × 4. Split 13: (10 × 4) + (3 × 4) = 40 + 12 = 52. So 13 × 4 = 52."
+  },
+  {
+    "id": "mul-008",
+    "skill": "ops.multiply",
+    "difficulty": 3,
+    "prompt": "A jeepney holds 18 people. How many people fit in 5 jeepneys?",
+    "type": "multiple-choice",
+    "choices": ["80", "85", "90", "95"],
+    "answer": "90",
+    "hint": "5 jeepneys × 18 people. Split 18 into 10 + 8.",
+    "explanation": "5 × 18 = 5 × (10 + 8) = 50 + 40 = 90. So 5 jeepneys carry 90 people."
+  },
+  {
+    "id": "mul-009",
+    "skill": "ops.multiply",
+    "difficulty": 3,
+    "prompt": "A market vendor has 24 bags of rice. Each bag has 6 kilos. How many kilos total?",
+    "type": "numeric",
+    "answer": 144,
+    "hint": "24 × 6. Split: (20 × 6) + (4 × 6).",
+    "explanation": "24 × 6. Split 24 into 20 + 4. Then 20 × 6 = 120 and 4 × 6 = 24. Add: 120 + 24 = 144. So 24 bags × 6 kilos = 144 kilos."
+  },
+  {
+    "id": "mul-010",
+    "skill": "ops.multiply",
+    "difficulty": 3,
+    "prompt": "What is 25 × 12?",
+    "type": "multiple-choice",
+    "choices": ["250", "275", "300", "325"],
+    "answer": "300",
+    "hint": "25 × 12 = 25 × 10 + 25 × 2. Or: 25 × 4 = 100, then × 3.",
+    "explanation": "Two ways: (a) 25 × 12 = 25 × 10 + 25 × 2 = 250 + 50 = 300. (b) 25 × 4 = 100, then 100 × 3 = 300. Either way, 25 × 12 = 300."
+  },
+  {
+    "id": "mul-011",
+    "skill": "ops.multiply",
+    "difficulty": 1,
+    "prompt": "8 × 2 = ?",
+    "type": "numeric",
+    "answer": 16,
+    "hint": "Eight doubled. Or two groups of 8.",
+    "explanation": "8 × 2 means 8 added twice: 8 + 8 = 16. So 8 × 2 = 16."
+  },
+  {
+    "id": "mul-012",
+    "skill": "ops.multiply",
+    "difficulty": 1,
+    "prompt": "3 × 9 = ?",
+    "type": "numeric",
+    "answer": 27,
+    "hint": "Three nines, or nine threes. Count by 3s nine times.",
+    "explanation": "3 × 9 = 27. Counting by threes: 3, 6, 9, 12, 15, 18, 21, 24, 27 — nine jumps."
+  },
+  {
+    "id": "mul-013",
+    "skill": "ops.multiply",
+    "difficulty": 1,
+    "prompt": "What is 4 × 6?",
+    "type": "multiple-choice",
+    "choices": ["18", "20", "22", "24"],
+    "answer": "24",
+    "hint": "Four sixes, or six fours. Count by 4s six times.",
+    "explanation": "4 × 6 = 24. Counting by fours: 4, 8, 12, 16, 20, 24 — six jumps."
+  },
+  {
+    "id": "mul-014",
+    "skill": "ops.multiply",
+    "difficulty": 2,
+    "prompt": "8 × 12 = ?",
+    "type": "numeric",
+    "answer": 96,
+    "hint": "Split 12 into 10 + 2. Then (8 × 10) + (8 × 2).",
+    "explanation": "8 × 12. Split 12: (8 × 10) + (8 × 2) = 80 + 16 = 96."
+  },
+  {
+    "id": "mul-015",
+    "skill": "ops.multiply",
+    "difficulty": 2,
+    "prompt": "What is 15 × 6?",
+    "type": "multiple-choice",
+    "choices": ["80", "85", "90", "95"],
+    "answer": "90",
+    "hint": "Split 15 into 10 + 5. Then (10 × 6) + (5 × 6).",
+    "explanation": "15 × 6. Split 15: (10 × 6) + (5 × 6) = 60 + 30 = 90."
+  },
+  {
+    "id": "mul-016",
+    "skill": "ops.multiply",
+    "difficulty": 2,
+    "prompt": "11 × 11 = ?",
+    "type": "numeric",
+    "answer": 121,
+    "hint": "Elevens: 11 × 10 = 110, plus one more 11.",
+    "explanation": "11 × 11 = (11 × 10) + 11 = 110 + 11 = 121. It's a square number — 11 squared."
+  },
+  {
+    "id": "mul-017",
+    "skill": "ops.multiply",
+    "difficulty": 3,
+    "prompt": "A movie theater has 16 rows with 9 seats each. How many seats?",
+    "type": "numeric",
+    "answer": 144,
+    "hint": "16 × 9. Try (16 × 10) − 16 = 160 − 16.",
+    "explanation": "16 × 9. Trick: 16 × 10 = 160. Take one 16 away: 160 − 16 = 144. So the theater has 144 seats."
+  },
+  {
+    "id": "mul-018",
+    "skill": "ops.multiply",
+    "difficulty": 3,
+    "prompt": "What is 23 × 8?",
+    "type": "multiple-choice",
+    "choices": ["164", "174", "184", "194"],
+    "answer": "184",
+    "hint": "Split 23 into 20 + 3. Multiply each by 8.",
+    "explanation": "23 × 8 = (20 × 8) + (3 × 8) = 160 + 24 = 184. So 23 × 8 = 184."
+  },
+  {
+    "id": "mul-019",
+    "skill": "ops.multiply",
+    "difficulty": 3,
+    "prompt": "Aling Lita sells 19 mangoes a day. How many in 15 days?",
+    "type": "multiple-choice",
+    "choices": ["255", "275", "285", "295"],
+    "answer": "285",
+    "hint": "19 × 15. Easier: (20 × 15) − 15 = 300 − 15.",
+    "explanation": "19 × 15. Trick: 20 × 15 = 300. We added one extra 15, so take it back: 300 − 15 = 285. So 285 mangoes in 15 days."
+  },
+  {
+    "id": "mul-020",
+    "skill": "ops.multiply",
+    "difficulty": 3,
+    "prompt": "A school orders 24 boxes of pencils with 36 pencils each. How many pencils total?",
+    "type": "numeric",
+    "answer": 864,
+    "hint": "24 × 36. Split 36 into 30 + 6. Then (24 × 30) + (24 × 6).",
+    "explanation": "24 × 36 = (24 × 30) + (24 × 6) = 720 + 144 = 864 pencils. Check: 24 × 30 = 720, 24 × 6 = 144."
+  },
+  {"id":"mul-erunt-01","skill":"ops.multiply","difficulty":2,"prompt":"4 × (−3) = ?","type":"numeric","answer":-12,"hint":"Positive × negative = negative.","explanation":"4 × (−3) is four jumps of (−3): −3, −6, −9, −12. A positive times a negative is negative."},
+  {"id":"mul-erunt-02","skill":"ops.multiply","difficulty":2,"prompt":"(−5) × 2 = ?","type":"numeric","answer":-10,"hint":"Negative × positive = negative.","explanation":"(−5) × 2 = −10. Two groups of (−5) stack: −5 + (−5) = −10."},
+  {"id":"mul-erunt-03","skill":"ops.multiply","difficulty":2,"prompt":"(−6) × (−4) = ?","type":"numeric","answer":24,"hint":"Two negatives → positive.","explanation":"(−6) × (−4) = 24. A negative times a negative is positive. Multiply the sizes: 6 × 4 = 24."},
+  {"id":"mul-erunt-04","skill":"ops.multiply","difficulty":2,"prompt":"7 × (−2) = ?","type":"numeric","answer":-14,"hint":"Positive × negative = negative.","explanation":"7 × (−2) = −14. Seven jumps of −2: −2, −4, −6, −8, −10, −12, −14."},
+  {"id":"mul-erunt-05","skill":"ops.multiply","difficulty":2,"prompt":"(−8) × 1 = ?","type":"numeric","answer":-8,"hint":"Multiplying by 1 keeps the number.","explanation":"Anything times 1 stays the same. (−8) × 1 = −8."},
+  {"id":"mul-erunt-06","skill":"ops.multiply","difficulty":2,"prompt":"3 × 5 = ?","type":"numeric","answer":15,"hint":"Three groups of 5.","explanation":"3 × 5 = 15. Both positive, so the answer is positive."},
+  {"id":"mul-erunt-07","skill":"ops.multiply","difficulty":2,"prompt":"(−9) × (−2) = ?","type":"numeric","answer":18,"hint":"Negative × negative = positive.","explanation":"(−9) × (−2) = 18. Two negatives → positive. Multiply sizes: 9 × 2 = 18."},
+  {"id":"mul-erunt-08","skill":"ops.multiply","difficulty":2,"prompt":"0 × (−7) = ?","type":"numeric","answer":0,"hint":"Zero times anything is zero.","explanation":"Zero times anything (even a negative) is 0. 0 × (−7) = 0."},
+  {"id":"mul-erunt-09","skill":"ops.multiply","difficulty":2,"prompt":"(−4) × 3 = ?","type":"numeric","answer":-12,"hint":"Negative × positive = negative.","explanation":"(−4) × 3 = −12. Three jumps of (−4) stack to −12."},
+  {"id":"mul-erunt-10","skill":"ops.multiply","difficulty":2,"prompt":"2 × (−8) = ?","type":"numeric","answer":-16,"hint":"Positive × negative = negative.","explanation":"2 × (−8) = −16. Two groups of (−8): −8 + (−8) = −16."}
+]

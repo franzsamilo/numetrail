@@ -1,4 +1,11 @@
 enum SkillTag {
+  // ERUNT basic operations — the diagnostic test we're targeting in Antique
+  // measures these four. Listed first because the live cohort needs them.
+  opsAdd,
+  opsSubtract,
+  opsMultiply,
+  opsDivide,
+
   setsUnion,
   setsIntersection,
   setsDifference,
@@ -16,6 +23,10 @@ enum SkillTag {
   measurementPerimeter;
 
   String get tag => switch (this) {
+        SkillTag.opsAdd => 'ops.add',
+        SkillTag.opsSubtract => 'ops.subtract',
+        SkillTag.opsMultiply => 'ops.multiply',
+        SkillTag.opsDivide => 'ops.divide',
         SkillTag.setsUnion => 'sets.union',
         SkillTag.setsIntersection => 'sets.intersection',
         SkillTag.setsDifference => 'sets.difference',

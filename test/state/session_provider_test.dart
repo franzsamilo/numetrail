@@ -40,7 +40,9 @@ void main() {
     expect(s.traversedRoomIds, isEmpty);
   });
 
-  test('startLevel sets levelId, currentRoomId, traversedRoomIds, resets streaks', () {
+  test(
+      'startLevel sets levelId, currentRoomId, traversedRoomIds, resets streaks',
+      () {
     final c = makeContainer();
     addTearDown(c.dispose);
 
@@ -69,7 +71,8 @@ void main() {
     expect(c.read(sessionProvider).rank, 1);
 
     c.read(sessionProvider.notifier).recordCorrect();
-    expect(c.read(sessionProvider).rank, 1); // first correct: no rank change yet
+    expect(
+        c.read(sessionProvider).rank, 1); // first correct: no rank change yet
 
     c.read(sessionProvider.notifier).recordCorrect();
     expect(c.read(sessionProvider).rank, 2); // second correct: rank up

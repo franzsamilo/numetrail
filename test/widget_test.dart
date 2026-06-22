@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -15,11 +16,35 @@ void main() {
     Hive.init(tmpDir.path);
     await Hive.openBox<String>('player');
     await Hive.openBox<String>('stats');
+    await Hive.openBox<String>('session');
+    await Hive.box<String>('player').put(
+      'state',
+      jsonEncode(<String, dynamic>{
+        'name': 'TestUser',
+        'glyphsCollected': <String>[],
+        'levelsCompleted': <int>[],
+        'preTestScore': null,
+        'postTestScore': null,
+        'echoes': <Map<String, dynamic>>[],
+        'lessonsWatched': <int>[1, 2, 3, 4, 5],
+        'groupsLessonsWatched': <String>['as', 'md'],
+        'audioMusic': true,
+        'audioSfx': true,
+      }),
+    );
   });
 
   tearDownAll(() async {
-    await Hive.close();
-    await tmpDir.delete(recursive: true);
+    try {
+      await Hive.close().timeout(const Duration(seconds: 5));
+    } catch (_) {}
+    try {
+      if (await tmpDir.exists()) {
+        await tmpDir
+            .delete(recursive: true)
+            .timeout(const Duration(seconds: 5));
+      }
+    } catch (_) {}
   });
 
   testWidgets('app boots and shows home screen title', (tester) async {
@@ -28,6 +53,10 @@ void main() {
         child: MaterialApp.router(
           routerConfig: goRouter,
           theme: buildCodexTheme(),
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context).copyWith(disableAnimations: true),
+            child: child ?? const SizedBox.shrink(),
+          ),
         ),
       ),
     );

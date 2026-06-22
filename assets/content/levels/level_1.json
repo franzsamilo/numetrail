@@ -4,12 +4,14 @@
   "topic": "sets",
   "glyph": "⊆",
   "problemPool": "sets_grade7",
+  "canvas": { "width": 1100, "height": 800 },
   "rooms": [
-    { "id": "r1", "x": 120, "y": 360, "isStart": true,  "exits": ["r2", "r3"] },
-    { "id": "r2", "x": 320, "y": 180, "exits": ["r4"] },
-    { "id": "r3", "x": 320, "y": 520, "exits": ["r4", "r5"] },
-    { "id": "r4", "x": 540, "y": 300, "exits": ["r6"] },
-    { "id": "r5", "x": 560, "y": 560, "exits": ["r6"] },
-    { "id": "r6", "x": 820, "y": 380, "isExit": true,  "exits": [] }
+    {"id":"start","x":540,"y":720,"isStart":true,"exits":["j1"],"correctExit":"j1","altExit":{"dx":150,"dy":0},"decoy":{"dx":0,"dy":-130}},
+    {"id":"j1","x":220,"y":600,"exits":["j2"],"correctExit":"j2","altExit":{"dx":-180,"dy":40},"decoy":{"dx":130,"dy":50}},
+    {"id":"j2","x":320,"y":440,"exits":["j3"],"correctExit":"j3","altExit":{"dx":-180,"dy":30},"decoy":{"dx":40,"dy":200}},
+    {"id":"j3","x":720,"y":380,"exits":["j4"],"correctExit":"j4","altExit":{"dx":200,"dy":30},"decoy":{"dx":40,"dy":200}},
+    {"id":"j4","x":240,"y":240,"exits":["j5"],"correctExit":"j5","altExit":{"dx":-180,"dy":30},"decoy":{"dx":-30,"dy":200}},
+    {"id":"j5","x":820,"y":160,"exits":["exit"],"correctExit":"exit","altExit":{"dx":180,"dy":30},"decoy":{"dx":40,"dy":200}},
+    {"id":"exit","x":540,"y":60,"isExit":true,"exits":[]}
   ]
 }

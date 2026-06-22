@@ -10,6 +10,12 @@ void main() {
     });
 
     test('tag strings match the documented dotted format', () {
+      // ERUNT four-ops — primary cohort target.
+      expect(SkillTag.opsAdd.tag, 'ops.add');
+      expect(SkillTag.opsSubtract.tag, 'ops.subtract');
+      expect(SkillTag.opsMultiply.tag, 'ops.multiply');
+      expect(SkillTag.opsDivide.tag, 'ops.divide');
+      // Grade 7 MELC topics.
       expect(SkillTag.setsUnion.tag, 'sets.union');
       expect(SkillTag.setsIntersection.tag, 'sets.intersection');
       expect(SkillTag.setsDifference.tag, 'sets.difference');
@@ -27,8 +33,8 @@ void main() {
       expect(SkillTag.measurementPerimeter.tag, 'measurement.perimeter');
     });
 
-    test('all 15 values are present', () {
-      expect(SkillTag.values.length, 15);
+    test('all 19 values are present (4 ERUNT ops + 15 Grade 7 MELC)', () {
+      expect(SkillTag.values.length, 19);
     });
 
     test('fromTag throws ArgumentError on unknown string', () {

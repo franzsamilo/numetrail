@@ -13,9 +13,10 @@ import 'package:go_router/go_router.dart';
 CustomTransitionPage<T> paperTurnPage<T>({
   required Widget child,
   required GoRouterState state,
+  LocalKey? key,
 }) {
   return CustomTransitionPage<T>(
-    key: state.pageKey,
+    key: key ?? state.pageKey,
     child: child,
     transitionDuration: const Duration(milliseconds: 350),
     reverseTransitionDuration: const Duration(milliseconds: 280),

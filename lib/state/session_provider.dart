@@ -45,9 +45,7 @@ class SessionState {
     List<String>? traversedRoomIds,
   }) {
     return SessionState(
-      levelId: identical(levelId, _absent)
-          ? this.levelId
-          : levelId as int?,
+      levelId: identical(levelId, _absent) ? this.levelId : levelId as int?,
       currentRoomId: identical(currentRoomId, _absent)
           ? this.currentRoomId
           : currentRoomId as String?,
@@ -144,10 +142,9 @@ class SessionNotifier extends Notifier<SessionState> {
   /// - resets [wrongStreak]
   void recordCorrect() {
     final newStreak = state.correctStreak + 1;
-    final newRank =
-        (newStreak % 2 == 0 && newStreak > 0 && state.rank < 5)
-            ? state.rank + 1
-            : state.rank;
+    final newRank = (newStreak % 2 == 0 && newStreak > 0 && state.rank < 5)
+        ? state.rank + 1
+        : state.rank;
     state = state.copyWith(
       correctStreak: newStreak,
       rank: newRank,

@@ -1,0 +1,17 @@
+{
+  "id": 3,
+  "name": "The Number Bridge",
+  "topic": "multiplication",
+  "glyph": "×",
+  "problemPool": "multiplication_grade7",
+  "canvas": { "width": 800, "height": 700 },
+  "rooms": [
+    {"id":"start","x":110,"y":120,"isStart":true,"exits":["j1"],"correctExit":"j1","altExit":{"dx":-50,"dy":80},"decoy":{"dx":0,"dy":-90}},
+    {"id":"j1","x":280,"y":200,"exits":["j2"],"correctExit":"j2","altExit":{"dx":130,"dy":30},"decoy":{"dx":130,"dy":-50}},
+    {"id":"j2","x":200,"y":350,"exits":["j3"],"correctExit":"j3","altExit":{"dx":-150,"dy":-30},"decoy":{"dx":-40,"dy":130}},
+    {"id":"j3","x":400,"y":300,"exits":["j4"],"correctExit":"j4","altExit":{"dx":130,"dy":-30},"decoy":{"dx":130,"dy":50}},
+    {"id":"j4","x":320,"y":480,"exits":["j5"],"correctExit":"j5","altExit":{"dx":-130,"dy":30},"decoy":{"dx":-40,"dy":-130}},
+    {"id":"j5","x":540,"y":420,"exits":["exit"],"correctExit":"exit","altExit":{"dx":-130,"dy":30},"decoy":{"dx":130,"dy":-50}},
+    {"id":"exit","x":680,"y":580,"isExit":true,"exits":[]}
+  ]
+}

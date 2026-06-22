@@ -1,0 +1,100 @@
+name: numetrail
+description: "Grade 7 numeracy maze — Cartographer's Codex. Antique National School research artifact."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.5.0
+  flutter: ">=3.24.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  flutter_riverpod: ^2.5.1
+  go_router: ^14.6.1
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  flutter_math_fork: ^0.7.4
+  flutter_svg: ^2.0.10+1
+  flutter_animate: ^4.5.0
+  csv: ^6.0.0
+  share_plus: ^10.1.2
+  path_provider: ^2.1.5
+
+  # Phase B: video lesson gate
+  youtube_player_flutter: ^9.1.1
+
+  # Phase C: Supabase auth + Google login
+  supabase_flutter: ^2.8.0
+  # Direct dep (already transitive via supabase_flutter). We use it for a
+  # top-level deep-link observer that logs every URI Android delivers, so
+  # OAuth-return failures are diagnosable without adb logcat.
+  app_links: ^7.0.0
+
+  # Phase D (kid-friendly overhaul): music + SFX. Missing audio files are
+  # non-fatal — AudioService logs once in debug and no-ops.
+  audioplayers: ^6.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.1
+  flutter_native_splash: ^2.4.4
+
+flutter_launcher_icons:
+  android: 'launcher_icon'
+  ios: false
+  image_path: 'assets/icon/launcher.png'
+  # Sky canvas — matches the in-app `AppColors.canvas` (cartoon sky blue).
+  adaptive_icon_background: '#BFE3FF'
+  adaptive_icon_foreground: 'assets/icon/launcher_foreground.png'
+  min_sdk_android: 21
+  remove_alpha_ios: true
+
+flutter_native_splash:
+  # Match the launcher's sky canvas so the boot frame doesn't flash a
+  # different color before the app paints its background.
+  color: "#BFE3FF"
+  image: assets/icon/launcher_foreground.png
+  android_12:
+    color: "#BFE3FF"
+    image: assets/icon/launcher_foreground.png
+    icon_background_color: "#BFE3FF"
+  android: true
+  ios: false
+  web: false
+  fullscreen: false
+
+flutter:
+  uses-material-design: false
+
+  assets:
+    - assets/fonts/
+    - assets/textures/
+    - assets/glyphs/
+    - assets/sprites/
+    - assets/sprites/numi/
+    - assets/content/levels/
+    - assets/content/problems/
+    - assets/audio/
+    - assets/audio/music/
+    - assets/audio/sfx/
+
+  fonts:
+    - family: IMFellEnglish
+      fonts:
+        - asset: assets/fonts/IMFellEnglish-Regular.ttf
+
+    - family: CrimsonPro
+      fonts:
+        - asset: assets/fonts/CrimsonPro-Variable.ttf
+
+    - family: DMMono
+      fonts:
+        - asset: assets/fonts/DMMono-Regular.ttf
+
+    - family: Caveat
+      fonts:
+        - asset: assets/fonts/Caveat-Variable.ttf

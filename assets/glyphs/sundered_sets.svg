@@ -1,0 +1,17 @@
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <!--
+    Sundered Sets — two intersecting circles (a Venn diagram) with an
+    element pip in the overlap. Modern, geometric, single-weight.
+  -->
+  <g stroke="#1A1410" fill="#1A1410" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left set -->
+    <circle cx="24" cy="32" r="14" stroke-width="4" fill="none"/>
+    <!-- Right set -->
+    <circle cx="40" cy="32" r="14" stroke-width="4" fill="none"/>
+    <!-- Element in the intersection (A ∩ B) -->
+    <circle cx="32" cy="32" r="2.6"/>
+    <!-- Small pips inside each set, off-center -->
+    <circle cx="17" cy="28" r="1.6"/>
+    <circle cx="47" cy="36" r="1.6"/>
+  </g>
+</svg>

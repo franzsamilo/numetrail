@@ -1,0 +1,21 @@
+{
+  "id": 13,
+  "name": "Cloud Climb",
+  "topic": "add_subtract_hard",
+  "glyph": "+",
+  "problemPool": "basic_ops_grade7",
+  "groupId": "as",
+  "skillFilter": ["ops.add", "ops.subtract"],
+  "difficultyMin": 2,
+  "difficultyMax": 3,
+  "canvas": { "width": 1650, "height": 1200 },
+  "rooms": [
+    {"id":"start","x":810,"y":120,"isStart":true,"exits":["j1"],"correctExit":"j1","altExit":{"dx":225,"dy":0},"decoy":{"dx":0,"dy":195}},
+    {"id":"j1","x":330,"y":300,"exits":["j2"],"correctExit":"j2","altExit":{"dx":-270,"dy":-60},"decoy":{"dx":195,"dy":-75}},
+    {"id":"j2","x":480,"y":540,"exits":["j3"],"correctExit":"j3","altExit":{"dx":-270,"dy":-45},"decoy":{"dx":60,"dy":-300}},
+    {"id":"j3","x":1080,"y":630,"exits":["j4"],"correctExit":"j4","altExit":{"dx":300,"dy":-45},"decoy":{"dx":60,"dy":-300}},
+    {"id":"j4","x":360,"y":840,"exits":["j5"],"correctExit":"j5","altExit":{"dx":-270,"dy":-45},"decoy":{"dx":-45,"dy":-300}},
+    {"id":"j5","x":1230,"y":960,"exits":["exit"],"correctExit":"exit","altExit":{"dx":270,"dy":-45},"decoy":{"dx":60,"dy":-300}},
+    {"id":"exit","x":810,"y":1110,"isExit":true,"exits":[]}
+  ]
+}

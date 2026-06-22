@@ -1,0 +1,219 @@
+[
+  {
+    "id": "div-001",
+    "skill": "ops.divide",
+    "difficulty": 1,
+    "prompt": "10 ÷ 2 = ?",
+    "type": "numeric",
+    "answer": 5,
+    "hint": "Share 10 things between 2 people. Each gets how many?",
+    "explanation": "10 ÷ 2 means share 10 into 2 equal groups. Each group gets 5. Or use multiplication: 2 × 5 = 10, so 10 ÷ 2 = 5."
+  },
+  {
+    "id": "div-002",
+    "skill": "ops.divide",
+    "difficulty": 1,
+    "prompt": "15 ÷ 3 = ?",
+    "type": "numeric",
+    "answer": 5,
+    "hint": "Three times what is 15?",
+    "explanation": "15 ÷ 3 = 5. Multiplication partner: 3 × 5 = 15. Or share 15 cookies among 3 friends — each gets 5."
+  },
+  {
+    "id": "div-003",
+    "skill": "ops.divide",
+    "difficulty": 1,
+    "prompt": "24 ÷ 6 = ?",
+    "type": "numeric",
+    "answer": 4,
+    "hint": "Six times what gives 24?",
+    "explanation": "24 ÷ 6 = 4 because 6 × 4 = 24. If you have 24 candies and split them into bags of 6, you make 4 bags."
+  },
+  {
+    "id": "div-004",
+    "skill": "ops.divide",
+    "difficulty": 1,
+    "prompt": "36 ÷ 4 = ?",
+    "type": "numeric",
+    "answer": 9,
+    "hint": "Four times what gives 36?",
+    "explanation": "36 ÷ 4 = 9 because 4 × 9 = 36. Try counting by fours: 4, 8, 12, 16, 20, 24, 28, 32, 36 — that's 9 fours."
+  },
+  {
+    "id": "div-005",
+    "skill": "ops.divide",
+    "difficulty": 2,
+    "prompt": "48 ÷ 8 = ?",
+    "type": "numeric",
+    "answer": 6,
+    "hint": "Eight times what is 48?",
+    "explanation": "48 ÷ 8 = 6 because 8 × 6 = 48. Counting by eights: 8, 16, 24, 32, 40, 48 — that's 6 jumps."
+  },
+  {
+    "id": "div-006",
+    "skill": "ops.divide",
+    "difficulty": 2,
+    "prompt": "What is 56 ÷ 7?",
+    "type": "multiple-choice",
+    "choices": ["6", "7", "8", "9"],
+    "answer": "8",
+    "hint": "7 × ? = 56.",
+    "explanation": "7 × 8 = 56, so 56 ÷ 7 = 8. Six rows of seven would only give 42, and nine rows give 63 — eight is the right number of rows."
+  },
+  {
+    "id": "div-007",
+    "skill": "ops.divide",
+    "difficulty": 2,
+    "prompt": "72 ÷ 9 = ?",
+    "type": "numeric",
+    "answer": 8,
+    "hint": "Nines trick: 9 × ? lands on 72.",
+    "explanation": "72 ÷ 9 = 8. Multiplication partner: 9 × 8 = 72. Or check nine times tables: 9, 18, 27, 36, 45, 54, 63, 72 — eight jumps."
+  },
+  {
+    "id": "div-008",
+    "skill": "ops.divide",
+    "difficulty": 3,
+    "prompt": "Pia has 84 mangoes and wants to put them equally in 6 baskets. How many mangoes per basket?",
+    "type": "multiple-choice",
+    "choices": ["12", "14", "16", "18"],
+    "answer": "14",
+    "hint": "84 ÷ 6. Try 6 × 14: that's (6 × 10) + (6 × 4) = 60 + 24 = 84.",
+    "explanation": "84 ÷ 6 = 14. Check: 6 × 14 = (6 × 10) + (6 × 4) = 60 + 24 = 84. So 14 mangoes go in each basket."
+  },
+  {
+    "id": "div-009",
+    "skill": "ops.divide",
+    "difficulty": 3,
+    "prompt": "A class has 120 students sitting in rows of 8. How many rows?",
+    "type": "numeric",
+    "answer": 15,
+    "hint": "120 ÷ 8. Think: 8 × 10 = 80, you need 40 more, and 8 × 5 = 40.",
+    "explanation": "120 ÷ 8 = 15. Break it up: 8 × 10 = 80 (that takes care of 80 students). The other 40 students fit in 8 × 5 = 40. So 10 + 5 = 15 rows total."
+  },
+  {
+    "id": "div-010",
+    "skill": "ops.divide",
+    "difficulty": 3,
+    "prompt": "What is 132 ÷ 11?",
+    "type": "multiple-choice",
+    "choices": ["10", "11", "12", "13"],
+    "answer": "12",
+    "hint": "Eleven times what equals 132?",
+    "explanation": "11 × 12 = 132 (because 11 × 12 = 11 × 10 + 11 × 2 = 110 + 22 = 132). So 132 ÷ 11 = 12."
+  },
+  {
+    "id": "div-011",
+    "skill": "ops.divide",
+    "difficulty": 1,
+    "prompt": "18 ÷ 2 = ?",
+    "type": "numeric",
+    "answer": 9,
+    "hint": "Half of 18.",
+    "explanation": "18 ÷ 2 = 9 because 2 × 9 = 18. Half of 18 candies shared between two friends — each gets 9."
+  },
+  {
+    "id": "div-012",
+    "skill": "ops.divide",
+    "difficulty": 1,
+    "prompt": "40 ÷ 5 = ?",
+    "type": "numeric",
+    "answer": 8,
+    "hint": "Five times what gives 40?",
+    "explanation": "40 ÷ 5 = 8 because 5 × 8 = 40. Count by fives: 5, 10, 15, 20, 25, 30, 35, 40 — eight jumps."
+  },
+  {
+    "id": "div-013",
+    "skill": "ops.divide",
+    "difficulty": 1,
+    "prompt": "What is 21 ÷ 3?",
+    "type": "multiple-choice",
+    "choices": ["5", "6", "7", "8"],
+    "answer": "7",
+    "hint": "Three times what is 21?",
+    "explanation": "21 ÷ 3 = 7 because 3 × 7 = 21. Share 21 stickers among 3 kids — each gets 7."
+  },
+  {
+    "id": "div-014",
+    "skill": "ops.divide",
+    "difficulty": 2,
+    "prompt": "What is 64 ÷ 8?",
+    "type": "multiple-choice",
+    "choices": ["6", "7", "8", "9"],
+    "answer": "8",
+    "hint": "Eight times what equals 64?",
+    "explanation": "8 × 8 = 64 (a square number), so 64 ÷ 8 = 8."
+  },
+  {
+    "id": "div-015",
+    "skill": "ops.divide",
+    "difficulty": 2,
+    "prompt": "108 ÷ 9 = ?",
+    "type": "numeric",
+    "answer": 12,
+    "hint": "Nine times what gives 108?",
+    "explanation": "108 ÷ 9 = 12 because 9 × 12 = 108. (Or: 9 × 10 = 90, plus 9 × 2 = 18, total 108.)"
+  },
+  {
+    "id": "div-016",
+    "skill": "ops.divide",
+    "difficulty": 2,
+    "prompt": "99 ÷ 11 = ?",
+    "type": "numeric",
+    "answer": 9,
+    "hint": "Elevens trick: 11 × any single digit gives that digit doubled.",
+    "explanation": "99 ÷ 11 = 9 because 11 × 9 = 99. The elevens shortcut: 11 × 9 → 99."
+  },
+  {
+    "id": "div-017",
+    "skill": "ops.divide",
+    "difficulty": 3,
+    "prompt": "A teacher has 96 books to put on 8 shelves equally. How many books per shelf?",
+    "type": "numeric",
+    "answer": 12,
+    "hint": "96 ÷ 8. Think: 8 × 10 = 80, then 8 × 2 = 16 more makes 96.",
+    "explanation": "96 ÷ 8 = 12 books per shelf. Check: 8 × 12 = (8 × 10) + (8 × 2) = 80 + 16 = 96."
+  },
+  {
+    "id": "div-018",
+    "skill": "ops.divide",
+    "difficulty": 3,
+    "prompt": "What is 150 ÷ 6?",
+    "type": "multiple-choice",
+    "choices": ["20", "22", "25", "30"],
+    "answer": "25",
+    "hint": "Six times what gives 150? Try 6 × 25.",
+    "explanation": "150 ÷ 6 = 25 because 6 × 25 = 150. (Or: 6 × 20 = 120, then 6 × 5 = 30 more makes 150.)"
+  },
+  {
+    "id": "div-019",
+    "skill": "ops.divide",
+    "difficulty": 3,
+    "prompt": "A bus trip costs 1,260 pesos shared among 15 students. How much does each pay?",
+    "type": "multiple-choice",
+    "choices": ["74", "84", "94", "104"],
+    "answer": "84",
+    "hint": "1260 ÷ 15. Try 15 × 80 = 1200, then 15 × 4 = 60 more.",
+    "explanation": "1260 ÷ 15 = 84 pesos each. Check: 15 × 80 = 1200, plus 15 × 4 = 60 more, gives 1260."
+  },
+  {
+    "id": "div-020",
+    "skill": "ops.divide",
+    "difficulty": 3,
+    "prompt": "A bakery makes 144 buns for 12 baskets equally. How many buns per basket?",
+    "type": "numeric",
+    "answer": 12,
+    "hint": "Twelve times what gives 144?",
+    "explanation": "144 ÷ 12 = 12 buns per basket. Check: 12 × 12 = 144. (A square number — twelve twelves.)"
+  },
+  {"id":"div-erunt-01","skill":"ops.divide","difficulty":2,"prompt":"−12 ÷ 3 = ?","type":"numeric","answer":-4,"hint":"Negative ÷ positive = negative.","explanation":"(−12) ÷ 3 = −4. Split −12 into 3 equal groups: each gets −4."},
+  {"id":"div-erunt-02","skill":"ops.divide","difficulty":2,"prompt":"20 ÷ (−4) = ?","type":"numeric","answer":-5,"hint":"Positive ÷ negative = negative.","explanation":"20 ÷ (−4) = −5. One positive and one negative make a negative quotient. Size: 20 ÷ 4 = 5."},
+  {"id":"div-erunt-03","skill":"ops.divide","difficulty":2,"prompt":"−18 ÷ (−6) = ?","type":"numeric","answer":3,"hint":"Two negatives → positive.","explanation":"(−18) ÷ (−6) = 3. Two negatives in division give a positive answer. 18 ÷ 6 = 3."},
+  {"id":"div-erunt-04","skill":"ops.divide","difficulty":2,"prompt":"16 ÷ 2 = ?","type":"numeric","answer":8,"hint":"Two times what is 16?","explanation":"16 ÷ 2 = 8 because 2 × 8 = 16."},
+  {"id":"div-erunt-05","skill":"ops.divide","difficulty":2,"prompt":"−21 ÷ 7 = ?","type":"numeric","answer":-3,"hint":"Negative ÷ positive = negative.","explanation":"(−21) ÷ 7 = −3. 7 × 3 = 21, so 21 ÷ 7 = 3, and the sign flips because the inputs differ."},
+  {"id":"div-erunt-06","skill":"ops.divide","difficulty":2,"prompt":"0 ÷ (−5) = ?","type":"numeric","answer":0,"hint":"Zero divided by anything (not zero) is zero.","explanation":"0 ÷ (−5) = 0. Sharing nothing into any number of groups still gives nothing per group."},
+  {"id":"div-erunt-07","skill":"ops.divide","difficulty":2,"prompt":"−24 ÷ (−3) = ?","type":"numeric","answer":8,"hint":"Two negatives → positive.","explanation":"(−24) ÷ (−3) = 8. Two negatives cancel out, and 24 ÷ 3 = 8."},
+  {"id":"div-erunt-08","skill":"ops.divide","difficulty":2,"prompt":"30 ÷ (−6) = ?","type":"numeric","answer":-5,"hint":"Positive ÷ negative = negative.","explanation":"30 ÷ (−6) = −5. The signs differ, so the answer is negative. 30 ÷ 6 = 5."},
+  {"id":"div-erunt-09","skill":"ops.divide","difficulty":2,"prompt":"−14 ÷ 2 = ?","type":"numeric","answer":-7,"hint":"Negative ÷ positive = negative.","explanation":"(−14) ÷ 2 = −7. 14 ÷ 2 = 7 and the sign flips because inputs differ."},
+  {"id":"div-erunt-10","skill":"ops.divide","difficulty":2,"prompt":"36 ÷ (−9) = ?","type":"numeric","answer":-4,"hint":"Positive ÷ negative = negative.","explanation":"36 ÷ (−9) = −4. 36 ÷ 9 = 4, and the signs differ so the answer is negative."}
+]
