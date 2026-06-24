@@ -1,7 +1,7 @@
 name: numetrail
 description: "Grade 7 numeracy maze — Cartographer's Codex. Antique National School research artifact."
 publish_to: 'none'
-version: 0.1.0+1
+version: 1.0.0+1
 
 environment:
   sdk: ^3.5.0
@@ -47,19 +47,20 @@ flutter_launcher_icons:
   android: 'launcher_icon'
   ios: false
   image_path: 'assets/icon/launcher.png'
-  # Sky canvas — matches the in-app `AppColors.canvas` (cartoon sky blue).
-  adaptive_icon_background: '#BFE3FF'
+  # Ember — matches the launcher.png background and the current
+  # AppColors.coral, so the adaptive icon reads like the legacy icon.
+  adaptive_icon_background: '#E0612D'
   adaptive_icon_foreground: 'assets/icon/launcher_foreground.png'
   min_sdk_android: 21
   remove_alpha_ios: true
 
 flutter_native_splash:
-  # Match the launcher's sky canvas so the boot frame doesn't flash a
-  # different color before the app paints its background.
-  color: "#BFE3FF"
+  # Match the in-app cream canvas (AppColors.canvas) so the boot frame
+  # doesn't flash a different color before the app paints its background.
+  color: "#FFF6E0"
   image: assets/icon/launcher_foreground.png
   android_12:
-    color: "#BFE3FF"
+    color: "#FFF6E0"
     image: assets/icon/launcher_foreground.png
     icon_background_color: "#BFE3FF"
   android: true
