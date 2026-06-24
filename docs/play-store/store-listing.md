@@ -62,7 +62,7 @@ screenshots for you, but here's exactly what's needed:
 | Asset | Spec | Notes |
 |---|---|---|
 | **App icon** | 512 × 512 PNG, 32-bit | You already have `assets/icon/launcher.png` — resize/export to 512² |
-| **Feature graphic** | 1024 × 500 PNG/JPG | Banner shown at the top of the listing. I can draft one if you want |
+| **Feature graphic** | 1024 × 500 PNG/JPG | ✅ **Provided** → `docs/play-store/feature-graphic.png` |
 | **Phone screenshots** | 2–8 images, PNG/JPG, 16:9 or 9:16, each side 320–3840 px | Capture from a real device or emulator (see below) |
 | **(Optional) 7" & 10" tablet screenshots** | — | Only if you want a tablet listing |
 | **(Optional) Promo video** | YouTube URL | Skippable |
