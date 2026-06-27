@@ -69,7 +69,11 @@ flutter_native_splash:
   fullscreen: false
 
 flutter:
-  uses-material-design: false
+  # Must be true: youtube_player_flutter renders its video controls (play,
+  # pause, fullscreen, progress handle) with MaterialIcons. This only bundles
+  # the icon font — it does NOT enable Material chrome/theme (see theme.dart,
+  # useMaterial3: false). Without it those controls render as tofu boxes.
+  uses-material-design: true
 
   assets:
     - assets/fonts/
