@@ -1,14 +1,23 @@
-# Numetrail — Google Play release runbook
+# Numetrail — Google Play **private link** runbook
 
-Everything needed to take Numetrail from this repo to a **public production**
-listing on Google Play. Work top-to-bottom. The **developer account is the long
-pole** — start Step 1 today; the app build and all paperwork are already done.
+This takes Numetrail from this repo to a **private Internal-testing link** on Google
+Play: a single opt-in URL you send to the school, the judges, and up to **100
+testers**. They tap the link, install from the Play Store like any normal app, and
+nobody else can find or download it. **This is the route the client chose.**
 
-Companion files in this folder:
-- [`PRIVACY_POLICY.md`](./PRIVACY_POLICY.md) — host this at a public URL
-- [`store-listing.md`](./store-listing.md) — title, descriptions, graphics
+**Why this route is the easy one:**
+
+- **No D-U-N-S number, no company paperwork** — a **personal** developer account is enough.
+- **No "12 testers for 14 days" wait.** That gate only applies to *production* on new
+  personal accounts. **Internal testing is exempt** — it goes live within minutes of upload.
+- The only real lead time is the one-time **$25** fee + **identity check** on the
+  account (usually a few days).
+
+Companion files in this folder (fill these into the console as Play asks for them):
+- [`PRIVACY_POLICY.md`](./PRIVACY_POLICY.md) — the privacy policy text (required, because the app embeds YouTube lessons + optional Google sign-in). **Already published as a web page** — see [Privacy-policy hosting](#privacy-policy-hosting) below.
 - [`data-safety.md`](./data-safety.md) — Data Safety form answers
-- [`content-rating.md`](./content-rating.md) — IARC questionnaire answers
+- [`content-rating.md`](./content-rating.md) — IARC content-rating answers
+- [`store-listing.md`](./store-listing.md) — title / descriptions / graphics (**only needed if you later go fully public** — not required for a private link)
 
 ---
 
@@ -30,22 +39,18 @@ you lose it you cannot ship updates without a Play support reset.
 
 ---
 
-## Step 1 — Create the Google Play developer account ($25, one-time)
+## Step 1 — Create a Google Play developer account ($25, one-time)
 
-**Recommended: register as an _Organization_ (the school).**
-- Developer name appears as *Antique National School*.
-- Organizations are **exempt** from the "12 testers for 14 days" rule → you can
-  go closer to straight-to-production.
-- Requires a **D-U-N-S number** (free from Dun & Bradstreet, ~1–14 day lead time).
-  Request it first if the school doesn't already have one.
+For the private link, a **Personal** account is all you need:
 
-**Alternative: a _Personal_ account.**
-- Simpler identity verification (government ID), no D-U-N-S.
-- **But** a new personal account must run **closed testing with ≥12 testers
-  opted in for 14 continuous days** before it can apply for production access.
+- Identity is verified with a **government ID** — **no D-U-N-S, no business registration**.
+- Pay the **$25** one-time fee.
+- Expect identity verification to take **a few days**. This is the only real wait in
+  the whole process, so start it now.
 
-Either way, expect **identity verification** to take a few days. Pay the **$25**
-one-time fee. This step gates everything — do it now.
+> You do **not** need an Organization account or a D-U-N-S number for a private
+> link. (Those only matter if the school later wants a *public* listing without the
+> 12-tester/14-day gate — see the optional section at the end.)
 
 ---
 
@@ -59,84 +64,124 @@ Play Console → **Create app**:
 
 ---
 
-## Step 3 — Complete "App content" (every item must be green)
+## Step 3 — Fill the "App content" forms Play asks for
 
-Play Console → **App content**:
+Even a private test track needs a few declarations. Play will show a checklist and
+tell you exactly which items block your release — work that list. The one that
+always blocks is the **privacy policy URL**, because the app embeds YouTube and
+offers Google sign-in.
 
 | Item | What to do |
 |---|---|
-| **Privacy policy** | Paste the public URL where you hosted `PRIVACY_POLICY.md` |
-| **App access** | Choose "All functionality available without special access," and add a review note: **"On the sign-in screen, tap *Continue as Guest* — no account needed."** (This stops reviewers getting stuck on the login screen.) |
-| **Ads** | **No**, the app has no ads |
-| **Content rating** | Run the questionnaire → use [`content-rating.md`](./content-rating.md) |
-| **Target audience & content** | Select age bands **13–15, 16–17, 18+**. "Designed for children" → **No**. (This keeps it out of the Families program, as agreed.) |
-| **Data safety** | Enter the answers in [`data-safety.md`](./data-safety.md) |
-| **Government apps / News / Health** | No to each |
-| **Financial features** | None |
-| **Data deletion** | Point to the contact email in the privacy policy |
+| **Privacy policy** | Paste this URL: **`https://franzsamilo.github.io/numetrail/`** (already published — see [Privacy-policy hosting](#privacy-policy-hosting); needs a one-time Pages toggle). |
+| **App access** | "All functionality available without special access," + a note: **"On the sign-in screen, tap *Continue as Guest* — no account needed."** |
+| **Ads** | **No** — the app has no ads |
+| **Content rating** | Run the questionnaire using [`content-rating.md`](./content-rating.md) |
+| **Target audience & content** | Age bands **13–15, 16–17, 18+**. "Designed for children" → **No**. |
+| **Data safety** | Enter the answers from [`data-safety.md`](./data-safety.md) |
+
+You do **not** need the full store listing, description, or screenshots for a
+private link — those are only required to go public (optional section below).
 
 ---
 
-## Step 4 — Store listing & graphics
-
-Play Console → **Main store listing**: paste the copy from
-[`store-listing.md`](./store-listing.md). Then upload the required graphics:
-
-- **App icon** 512×512 — ✅ provided → `docs/play-store/app-icon-512.png`
-- **Feature graphic** 1024×500 — ✅ provided → `docs/play-store/feature-graphic.png`
-- **2–8 phone screenshots** — ✅ provided → `docs/play-store/screenshots/` (capture instructions in store-listing.md if you want to retake them)
-
-App category: **Games → Educational**.
-
----
-
-## Step 5 — Upload the build to a test track first
+## Step 4 — Upload the build to Internal testing (this is the destination)
 
 1. Play Console → **Testing → Internal testing → Create new release**.
 2. On first upload, **accept Play App Signing**.
-3. Upload **`app-release.aab`** (from `build/app/outputs/bundle/release/`).
-4. Add your own email as a tester, open the opt-in link, install, and **smoke
-   test on a real phone** — confirm sign-in/guest, a lesson video, both games,
-   and CSV export all work.
-
-This proves the signed bundle is good before any production push.
+3. Upload **`app-release.aab`** from `build/app/outputs/bundle/release/`.
+4. Add a short release note (e.g. *"First build — two math games, guided lessons, progress journal."*).
+5. **Save → Review release → Start rollout to Internal testing.** It's live within minutes.
 
 ---
 
-## Step 6 — Closed testing (only if you used a _personal_ account)
+## Step 5 — Add testers and copy the private link
 
-- Create a **Closed testing** track, add **≥12 testers**, keep them opted in for
-  **14 continuous days**, then **Apply for production access**.
-- **Organization accounts skip this** and can go straight to Step 7.
+1. On the **Internal testing** page → **Testers** tab.
+2. Add tester emails (each person's **Google-account email**) — up to **100** — or
+   create a Google Group and add that group.
+3. Click **Copy link** to get the opt-in URL. **That URL is your private
+   distribution** — send it to the school / judges.
+4. Each tester, on their phone:
+   - opens the link, taps **Become a tester / Accept**,
+   - then taps the **"Download it on Google Play"** link to install.
+
+> Gotchas: a tester must be signed into their phone with the **same Google account**
+> you added, and the very first opt-in can take a few minutes to propagate before
+> the Play listing appears for them.
 
 ---
 
-## Step 7 — Production release
+## Step 6 — Smoke-test on a real phone
 
-1. Play Console → **Production → Create new release**.
-2. Promote the tested bundle (or upload `app-release.aab` again).
-3. Write release notes (e.g. *"First release — two math games, guided lessons,
-   and a progress journal."*).
-4. Choose countries (Philippines + any others) and **roll out**.
-5. First review typically takes a few days (can stretch to ~2 weeks).
+Install via the link yourself first and confirm, on a real device:
+- **Continue as Guest** works (no account needed),
+- a **lesson video plays and its controls render** (the play/pause/fullscreen
+  buttons — this was the last bug fixed; the rebuilt bundle includes the fix),
+- **both games** (Maze + Trail Run) are playable,
+- **CSV export** opens the Android share sheet from the Journal.
+
+If all of that works, the private link is ready to hand out.
+
+---
+
+## (Optional, later) Going fully public on the Play Store
+
+Only if the school later wants the app **searchable** by anyone:
+
+1. Complete the full **Main store listing** + graphics from [`store-listing.md`](./store-listing.md)
+   (icon and feature graphic are already provided in this folder).
+2. Clear production access:
+   - **Personal account** → run a **Closed testing** track with **≥12 testers opted
+     in for 14 continuous days**, then **Apply for production access**; **or**
+   - register the school as an **Organization** (needs a free **D-U-N-S** number) to
+     **skip** that gate.
+3. Play Console → **Production → Create new release** → promote the same bundle →
+   choose countries → **roll out**. First review can take a few days to ~2 weeks.
 
 ---
 
 ## Updating the app later
 
 1. Bump the version in `pubspec.yaml` — **`versionCode` (the `+N`) must increase
-   every upload**. Example: `1.0.0+1` → `1.0.1+2`.
-2. Rebuild the bundle: `flutter build appbundle --release`
-   _(on this build machine, use the documented no-space-SDK + local SSL
-   truststore workarounds kept in your local environment notes — not committed)._
-3. Always `flutter clean` before a release build (avoids a stale asset bundle).
-4. Upload the new `app-release.aab` to a track and roll out.
+   every upload**. Example: `1.0.0+2` → `1.0.1+3`.
+2. **Always `flutter clean` before a release build** (avoids a stale asset bundle
+   that ships an app with missing levels/fonts).
+3. Rebuild the bundle: `flutter build appbundle --release`
+   _(on this build machine, use the documented no-space-SDK + local SSL truststore
+   workarounds from the local environment notes — not committed)._
+4. Upload the new `app-release.aab` to the Internal testing track and roll out.
+   Existing testers get the update automatically.
+
+---
+
+## Privacy-policy hosting
+
+The privacy policy is published as a self-contained web page on the repo's
+**`gh-pages`** branch. (Source of truth stays in
+[`PRIVACY_POLICY.md`](./PRIVACY_POLICY.md); the page is a hand-built `index.html`
+on that branch, with no external requests.)
+
+**Public URL:** `https://franzsamilo.github.io/numetrail/`
+
+**One-time step to make it live** (it could not be toggled from the CLI here):
+
+1. GitHub → the repo → **Settings → Pages**.
+2. **Build and deployment → Source:** *Deploy from a branch*.
+3. **Branch:** `gh-pages`  ·  **Folder:** `/ (root)`  →  **Save**.
+4. Wait ~1 minute, then open the URL above to confirm it loads.
+
+To update the policy later: edit `PRIVACY_POLICY.md`, mirror the change into the
+`index.html` on the `gh-pages` branch, and push that branch.
 
 ---
 
 ## Current build facts
 
 - **Application ID:** `ph.school.numetrail` (permanent)
-- **Version:** `1.0.0+2`
-- **Format:** Android App Bundle (`.aab`) — required for new Play apps
-- **Signing:** upload keystore via `android/key.properties` (git-ignored)
+- **Version:** `1.0.0+2` (versionCode **2**)
+- **Built from commit:** `eb09894` — includes the MaterialIcons fix so the lesson
+  video controls render (the previous bundle predated it).
+- **Format:** Android App Bundle (`.aab`) — required for new Play apps. Split-per-ABI
+  APKs are also built as an offline **sideload fallback** (not used by the Play link).
+- **Signing:** upload keystore via `android/key.properties` (git-ignored).
