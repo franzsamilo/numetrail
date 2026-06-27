@@ -57,7 +57,8 @@ void main() {
     await tester.pumpWidget(buildJournalApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('Your Progress'), findsOneWidget);
+    // OutlinedText draws the title twice (stroke + fill), so >=1.
+    expect(find.text('Your Progress'), findsWidgets);
     expect(find.text('CHAPTERS'), findsOneWidget);
     expect(find.text('STATS'), findsOneWidget);
     expect(find.text('PROBLEMS TRIED'), findsOneWidget);

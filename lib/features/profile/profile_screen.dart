@@ -8,7 +8,7 @@ import '../../design/colors.dart';
 import '../../design/typography.dart';
 import '../../state/auth_provider.dart';
 import '../../state/player_provider.dart';
-import '../../ui/painters/paper_texture.dart';
+import '../../ui/painters/cartoon_backdrop.dart';
 import '../../ui/widgets/back_link.dart';
 import '../../ui/widgets/brass_button.dart';
 import '../../ui/widgets/numi_mascot.dart';
@@ -68,7 +68,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       color: AppColors.canvas,
       child: Stack(
         children: <Widget>[
-          const Positioned.fill(child: PaperTexture()),
+          const Positioned.fill(child: CartoonBackdrop()),
           SafeArea(
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),

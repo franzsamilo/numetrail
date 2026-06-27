@@ -184,7 +184,8 @@ void main() {
     testWidgets('shows error state for an invalid type', (tester) async {
       await tester.pumpWidget(buildTestScreenApp('bogus'));
       await tester.pump();
-      expect(find.text('Unknown test'), findsOneWidget);
+      // OutlinedText draws the title twice (stroke + fill), so >=1.
+      expect(find.text('Unknown test'), findsWidgets);
     });
   });
 }

@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../design/assets.dart';
 
@@ -7,11 +10,16 @@ enum MusicTrack { none, lobby, play }
 
 enum SfxId { tap, correct, wrong, walk }
 
+/// What the looping music player should do on an app-lifecycle change.
+/// Returned by [AudioService.musicLifecycleAction] so the policy stays a
+/// pure, plugin-free, unit-testable decision.
+enum MusicLifecycleAction { none, pause, resume }
+
 /// Wraps `audioplayers` for the cartoon overhaul: one looping music player
 /// plus a one-shot SFX player. Missing asset files are non-fatal — the
 /// service logs once in debug and treats the call as a no-op, so the app
 /// ships before the public-domain track is sourced.
-class AudioService {
+class AudioService with WidgetsBindingObserver {
   AudioService._();
   static final AudioService instance = AudioService._();
 
@@ -45,14 +53,21 @@ class AudioService {
   double _musicVolume = 0.55;
   MusicTrack _current = MusicTrack.none;
   bool _initDone = false;
+  // True while the loop is paused because the app is backgrounded. Lets the
+  // resume handler restart only music *we* paused, and only once.
+  bool _suspendedByLifecycle = false;
 
   bool get musicEnabled => _musicEnabled;
   bool get sfxEnabled => _sfxEnabled;
   MusicTrack get currentTrack => _current;
+  bool get isMusicSuspended => _suspendedByLifecycle;
 
   Future<void> init() async {
     if (_initDone) return;
     _initDone = true;
+    // Observe the app lifecycle so the loop pauses when the phone is locked
+    // or the app is backgrounded, instead of playing on under everything.
+    WidgetsBinding.instance.addObserver(this);
     final m = _music;
     final s = _sfx;
     if (m == null || s == null) return;
@@ -140,7 +155,90 @@ class AudioService {
     _sfxEnabled = on;
   }
 
+  // ---- App lifecycle: pause the loop in the background ------------------
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final action = musicLifecycleAction(
+      state: state,
+      hasActiveTrack: _current != MusicTrack.none,
+      musicEnabled: _musicEnabled,
+      suspended: _suspendedByLifecycle,
+    );
+    switch (action) {
+      case MusicLifecycleAction.pause:
+        _suspendedByLifecycle = true;
+        unawaited(_pauseForLifecycle());
+      case MusicLifecycleAction.resume:
+        _suspendedByLifecycle = false;
+        unawaited(_resumeForLifecycle());
+      case MusicLifecycleAction.none:
+        break;
+    }
+  }
+
+  /// Pure policy for [didChangeAppLifecycleState]: given the lifecycle
+  /// [state] and the current music state, decide whether to pause, resume,
+  /// or do nothing. No plugin calls — kept static so it is unit-testable
+  /// without an AudioPlayer (which can't be constructed under flutter_test).
+  ///
+  /// - Background-ish states (paused / hidden / detached) pause a playing
+  ///   loop, but only once.
+  /// - [AppLifecycleState.resumed] resumes only a loop we ourselves paused,
+  ///   and never un-mutes music the user turned off.
+  /// - [AppLifecycleState.inactive] is transient (notification shade, a
+  ///   permission dialog, the app switcher) and deliberately ignored so the
+  ///   music doesn't stutter on brief focus loss.
+  @visibleForTesting
+  static MusicLifecycleAction musicLifecycleAction({
+    required AppLifecycleState state,
+    required bool hasActiveTrack,
+    required bool musicEnabled,
+    required bool suspended,
+  }) {
+    switch (state) {
+      case AppLifecycleState.paused:
+      case AppLifecycleState.hidden:
+      case AppLifecycleState.detached:
+        if (hasActiveTrack && musicEnabled && !suspended) {
+          return MusicLifecycleAction.pause;
+        }
+        return MusicLifecycleAction.none;
+      case AppLifecycleState.resumed:
+        if (suspended && hasActiveTrack && musicEnabled) {
+          return MusicLifecycleAction.resume;
+        }
+        return MusicLifecycleAction.none;
+      case AppLifecycleState.inactive:
+        return MusicLifecycleAction.none;
+    }
+  }
+
+  Future<void> _pauseForLifecycle() async {
+    // Use the raw field, never the lazy getter — if no player was ever
+    // created (e.g. missing assets) there is nothing to pause.
+    final m = _musicPlayer;
+    if (m == null) return;
+    try {
+      await m.pause();
+    } catch (e) {
+      _logMissing('lifecycle-pause', e);
+    }
+  }
+
+  Future<void> _resumeForLifecycle() async {
+    if (!_musicEnabled || _current == MusicTrack.none) return;
+    final m = _musicPlayer;
+    if (m == null) return;
+    try {
+      await m.resume();
+    } catch (e) {
+      _logMissing('lifecycle-resume', e);
+    }
+  }
+
   Future<void> dispose() async {
+    WidgetsBinding.instance.removeObserver(this);
     try {
       await _musicPlayer?.dispose();
       await _sfxPlayer?.dispose();

@@ -194,7 +194,8 @@ void main() {
           await tester.pumpAndSettle();
           goRouter.go('/journal');
           await tester.pumpAndSettle();
-          expect(find.text('Your Progress'), findsOneWidget,
+          // OutlinedText draws the title twice (stroke + fill), so >=1.
+          expect(find.text('Your Progress'), findsWidgets,
               reason: 'Journal header missing at $label');
           expect(find.text('CHAPTERS'), findsOneWidget,
               reason: 'Chapters section missing at $label');
@@ -238,7 +239,8 @@ void main() {
           await tester.pumpAndSettle();
           goRouter.go('/about');
           await tester.pumpAndSettle();
-          expect(find.text('About Numetrail'), findsOneWidget,
+          // OutlinedText draws the title twice (stroke + fill), so >=1.
+          expect(find.text('About Numetrail'), findsWidgets,
               reason: 'About header missing at $label');
           expect(tester.takeException(), isNull,
               reason: 'Render overflow detected at $label');

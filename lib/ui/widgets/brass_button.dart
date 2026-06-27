@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../design/colors.dart';
 import '../../design/motion.dart';
+import '../../design/spacing.dart';
 import '../../design/typography.dart';
 
 /// Solid coral button — no gradient, no fancy shadow. Block of color with a
@@ -59,56 +60,58 @@ class _BrassButtonState extends State<BrassButton> {
               }
             : null,
         behavior: HitTestBehavior.opaque,
-        child: AnimatedScale(
-          duration: const Duration(milliseconds: 120),
-          curve: Curves.easeOut,
-          scale: _pressed ? 0.95 : 1.0,
-          child: AnimatedContainer(
-            duration: Motion.press,
-            curve: Motion.ease,
-            constraints: BoxConstraints(
-              minWidth: widget.minWidth,
-              minHeight: widget.height,
+        child: AnimatedContainer(
+          duration: Motion.press,
+          curve: Motion.ease,
+          // Depress into the page on tap: slide down by the shadow's 6px as
+          // the shadow drops — the same chunky-button feel as the home play
+          // blocks and the choice buttons, so every tap reads the same.
+          transform: _pressed
+              ? Matrix4.translationValues(0, 6, 0)
+              : Matrix4.identity(),
+          transformAlignment: Alignment.center,
+          constraints: BoxConstraints(
+            minWidth: widget.minWidth,
+            minHeight: widget.height,
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
+          decoration: BoxDecoration(
+            color: fill,
+            borderRadius: BorderRadius.circular(AppSpace.radiusMd),
+            // Chunky cartoon outline reads on both canvas and paper.
+            border: Border.all(
+              color: AppColors.canvasLine,
+              width: 4,
             ),
-            padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
-            decoration: BoxDecoration(
-              color: fill,
-              borderRadius: BorderRadius.circular(20),
-              // Chunky cartoon outline reads on both canvas and paper.
-              border: Border.all(
-                color: AppColors.canvasLine,
-                width: 4,
-              ),
-              boxShadow: _pressed
-                  ? const <BoxShadow>[]
-                  : const <BoxShadow>[
-                      BoxShadow(
-                        color: AppColors.canvasLine,
-                        offset: Offset(0, 6),
-                        blurRadius: 0,
-                      ),
-                    ],
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[
-                if (widget.icon != null) ...<Widget>[
-                  widget.icon!,
-                  const SizedBox(width: 10),
-                ],
-                Flexible(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      widget.label.toUpperCase(),
-                      maxLines: 1,
-                      style: AppText.buttonMono.copyWith(color: labelColor),
+            boxShadow: _pressed
+                ? const <BoxShadow>[]
+                : const <BoxShadow>[
+                    BoxShadow(
+                      color: AppColors.canvasLine,
+                      offset: Offset(0, 6),
+                      blurRadius: 0,
                     ),
+                  ],
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              if (widget.icon != null) ...<Widget>[
+                widget.icon!,
+                const SizedBox(width: 10),
+              ],
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    widget.label.toUpperCase(),
+                    maxLines: 1,
+                    style: AppText.buttonMono.copyWith(color: labelColor),
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

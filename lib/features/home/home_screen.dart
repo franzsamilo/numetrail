@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../design/colors.dart';
 import '../../design/motion.dart';
+import '../../design/spacing.dart';
 import '../../design/typography.dart';
 import '../../state/player_provider.dart';
 import '../../ui/painters/cartoon_backdrop.dart';
@@ -73,7 +74,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         .fadeIn(duration: 400.ms)
                         .moveX(begin: 8, end: 0, duration: 400.ms),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: AppSpace.md),
 
                   // -------- Magazine kicker + title with Numi --------
                   Row(
@@ -88,7 +89,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               style: AppText.monoLabel,
                               overflow: TextOverflow.ellipsis,
                             ).animate().fadeIn(duration: 400.ms),
-                            const SizedBox(height: 8),
+                            const SizedBox(height: AppSpace.xs),
                             Text('Numetrail', style: AppText.headline)
                                 .animate()
                                 .fadeIn(delay: 120.ms, duration: 500.ms)
@@ -119,7 +120,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           ),
                     ],
                   ),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: AppSpace.xl),
 
                   // -------- Name field as an editorial block --------
                   _NameBlock(
@@ -127,7 +128,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     focus: _focus,
                     onSubmit: _commitName,
                   ).animate().fadeIn(delay: 280.ms, duration: 500.ms),
-                  const SizedBox(height: 28),
+                  const SizedBox(height: AppSpace.xxl),
 
                   // -------- Primary actions: two big game blocks --------
                   _GroupPlayBlock(
@@ -144,7 +145,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       .animate()
                       .fadeIn(delay: 360.ms, duration: 500.ms)
                       .moveY(begin: 12, end: 0, duration: 500.ms),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: AppSpace.md),
                   _GroupPlayBlock(
                     order: '02',
                     title: 'TRAIL RUN',
@@ -159,13 +160,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       .animate()
                       .fadeIn(delay: 440.ms, duration: 500.ms)
                       .moveY(begin: 12, end: 0, duration: 500.ms),
-                  const SizedBox(height: 22),
+                  const SizedBox(height: AppSpace.xl),
 
                   // -------- Progress trophy strip --------
                   const _ProgressStrip()
                       .animate()
                       .fadeIn(delay: 500.ms, duration: 400.ms),
-                  const SizedBox(height: 22),
+                  const SizedBox(height: AppSpace.xl),
 
                   // -------- Numbered secondary actions --------
                   _NumberedAction(
@@ -176,7 +177,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       context.go('/codex');
                     },
                   ).animate().fadeIn(delay: 520.ms, duration: 400.ms),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: AppSpace.xxs),
                   _NumberedAction(
                     number: '04',
                     label: 'Progress',
@@ -185,36 +186,36 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       context.go('/journal');
                     },
                   ).animate().fadeIn(delay: 580.ms, duration: 400.ms),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: AppSpace.xxs),
                   _NumberedAction(
                     number: '05',
                     label: 'Review Mistakes',
                     onTap: () => context.go('/reflection'),
                   ).animate().fadeIn(delay: 640.ms, duration: 400.ms),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: AppSpace.xxs),
 
                   // -------- Teacher section divider --------
-                  const SizedBox(height: 28),
+                  const SizedBox(height: AppSpace.xxl),
                   const _SectionDivider(label: 'For Teachers')
                       .animate()
                       .fadeIn(delay: 640.ms, duration: 400.ms),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: AppSpace.md),
                   _TestRow(commitName: _commitName)
                       .animate()
                       .fadeIn(delay: 700.ms, duration: 400.ms),
-                  const SizedBox(height: 28),
+                  const SizedBox(height: AppSpace.xxl),
 
                   // -------- Tiny footer --------
                   Center(
                     child: Text(
-                      'NUMETRAIL  v0.1  ·  ANSC RESEARCH',
+                      'NUMETRAIL  v1.0.0  ·  ANSC RESEARCH',
                       style: AppText.monoLabel.copyWith(
                         color: AppColors.cream300,
                         fontSize: 11,
                       ),
                     ),
                   ).animate().fadeIn(delay: 820.ms),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: AppSpace.xs),
                   Center(
                     child: GestureDetector(
                       onTap: () => context.go('/about'),
@@ -234,7 +235,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       ),
                     ),
                   ).animate().fadeIn(delay: 880.ms),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: AppSpace.sm),
                 ],
               ),
             ),
@@ -277,7 +278,7 @@ class _NameBlock extends StatelessWidget {
             'YOUR NAME',
             style: AppText.monoLabel.copyWith(color: AppColors.textOnPaperDim),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: AppSpace.xxs),
           EditableText(
             controller: controller,
             focusNode: focus,
@@ -347,10 +348,17 @@ class _GroupPlayBlockState extends State<_GroupPlayBlock> {
         child: AnimatedContainer(
           duration: Motion.press,
           curve: Motion.ease,
-          padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
+          // Press depresses the block into the page: it slides down by the
+          // shadow's 6px as the shadow drops, instead of just losing its
+          // shadow in place. Reads like a real chunky storybook button.
+          transform: _pressed
+              ? Matrix4.translationValues(0, 6, 0)
+              : Matrix4.identity(),
+          transformAlignment: Alignment.center,
+          padding: const EdgeInsets.all(AppSpace.lg),
           decoration: BoxDecoration(
             color: widget.backgroundColor,
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(AppSpace.radiusMd),
             border: Border.all(color: AppColors.canvasLine, width: 3),
             boxShadow: _pressed
                 ? const <BoxShadow>[]
@@ -394,7 +402,7 @@ class _GroupPlayBlockState extends State<_GroupPlayBlock> {
                         height: 1.0,
                       ),
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: AppSpace.xs),
                     Text(
                       widget.subtitle,
                       style: AppText.body.copyWith(
@@ -533,24 +541,24 @@ class _TestRow extends ConsumerWidget {
       children: <Widget>[
         Center(
           child: BrassButton(
-            label: pre == null ? 'Take Pre-Test' : 'Pre-Test ✓ ($pre / 15)',
+            label: pre == null ? 'Take Pre-Test' : 'Pre-Test ✓ ($pre / 16)',
             onPressed: () {
               commitName();
               context.go('/test/pre');
             },
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AppSpace.sm),
         Center(
           child: BrassButton(
-            label: post == null ? 'Take Post-Test' : 'Post-Test ✓ ($post / 15)',
+            label: post == null ? 'Take Post-Test' : 'Post-Test ✓ ($post / 16)',
             onPressed: () {
               commitName();
               context.go('/test/post');
             },
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AppSpace.sm),
         Center(
           child: BrassButton(
             label: 'Open Journal',
@@ -619,7 +627,7 @@ class _ProgressStrip extends ConsumerWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                 decoration: BoxDecoration(
-                  color: AppColors.saffron.withValues(alpha: 0.30),
+                  color: AppColors.saffronWash,
                   borderRadius: BorderRadius.circular(6),
                   border: Border.all(
                       color: AppColors.saffronDeep.withValues(alpha: 0.5),

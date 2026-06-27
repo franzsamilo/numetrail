@@ -3,9 +3,11 @@ import 'package:go_router/go_router.dart';
 
 import '../../design/colors.dart';
 import '../../design/typography.dart';
-import '../../ui/painters/paper_texture.dart';
+import '../../ui/painters/cartoon_backdrop.dart';
 import '../../ui/widgets/back_link.dart';
 import '../../ui/widgets/codex_card.dart';
+import '../../ui/widgets/numi_mascot.dart';
+import '../../ui/widgets/outlined_text.dart';
 
 /// Research and attribution screen. Reachable from the home screen footer.
 class AboutScreen extends StatelessWidget {
@@ -14,10 +16,10 @@ class AboutScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: AppColors.leather900,
+      color: AppColors.canvas,
       child: Stack(
         children: <Widget>[
-          const Positioned.fill(child: PaperTexture()),
+          const Positioned.fill(child: CartoonBackdrop()),
           SafeArea(
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
@@ -25,19 +27,39 @@ class AboutScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
                   const SizedBox(height: 4),
-                  Text(
-                    'CHAPTER · ABOUT',
-                    style: AppText.monoLabel,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  const SizedBox(height: 8),
-                  Text('About Numetrail', style: AppText.headline),
-                  const SizedBox(height: 4),
-                  Text(
-                    'A math game for grade 7.',
-                    style: AppText.body.copyWith(
-                      color: AppColors.textOnCanvasDim,
-                    ),
+                  // Kicker + title with Numi for warmth.
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            Text(
+                              'CHAPTER · ABOUT',
+                              style: AppText.monoLabel
+                                  .copyWith(color: AppColors.coral),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            const SizedBox(height: 8),
+                            OutlinedText(
+                              'About Numetrail',
+                              style: AppText.cartoonTitle,
+                              maxLines: 2,
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              'A math game for grade 7.',
+                              style: AppText.body.copyWith(
+                                color: AppColors.textOnCanvasDim,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      const NumiMascot(size: 76),
+                    ],
                   ),
                   const SizedBox(height: 24),
                   CodexCard(
@@ -45,13 +67,14 @@ class AboutScreen extends StatelessWidget {
                     padding: const EdgeInsets.fromLTRB(22, 22, 22, 26),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: const <Widget>[
+                      children: <Widget>[
                         Text(
                           'RESEARCH',
-                          style: AppText.monoLabel,
+                          style: AppText.monoLabel
+                              .copyWith(color: AppColors.coral),
                         ),
-                        SizedBox(height: 8),
-                        Text(
+                        const SizedBox(height: 8),
+                        const Text(
                           'A research artifact for Antique National School. '
                           'The app records each problem attempt and exports '
                           'them via CSV (see the Journal) so pre- and post-'
@@ -67,23 +90,24 @@ class AboutScreen extends StatelessWidget {
                     padding: const EdgeInsets.fromLTRB(22, 22, 22, 26),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: const <Widget>[
+                      children: <Widget>[
                         Text(
                           'TEAM',
-                          style: AppText.monoLabel,
+                          style: AppText.monoLabel
+                              .copyWith(color: AppColors.coral),
                         ),
-                        SizedBox(height: 8),
-                        Text('Kerah Juanico Reginio', style: AppText.body),
-                        Text('Mary Claire Sicorsicor Villabeto',
+                        const SizedBox(height: 8),
+                        const Text('Kerah Juanico Reginio', style: AppText.body),
+                        const Text('Mary Claire Sicorsicor Villabeto',
                             style: AppText.body),
-                        Text('Iah Nicole Singabor Roquero',
+                        const Text('Iah Nicole Singabor Roquero',
                             style: AppText.body),
-                        Text('Richmae Montaigne Oraca Relota',
+                        const Text('Richmae Montaigne Oraca Relota',
                             style: AppText.body),
-                        Text('Valeign Danelle Cabrera Zapanza',
+                        const Text('Valeign Danelle Cabrera Zapanza',
                             style: AppText.body),
-                        SizedBox(height: 10),
-                        Text('Adviser: Wyeth V. Ardenio',
+                        const SizedBox(height: 10),
+                        const Text('Adviser: Wyeth V. Ardenio',
                             style: AppText.bodyBold),
                       ],
                     ),
@@ -94,13 +118,14 @@ class AboutScreen extends StatelessWidget {
                     padding: const EdgeInsets.fromLTRB(22, 22, 22, 26),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: const <Widget>[
+                      children: <Widget>[
                         Text(
                           'THEORETICAL BASIS',
-                          style: AppText.monoLabel,
+                          style: AppText.monoLabel
+                              .copyWith(color: AppColors.coral),
                         ),
-                        SizedBox(height: 8),
-                        Text(
+                        const SizedBox(height: 8),
+                        const Text(
                           'Plass, Homer & Kinzer (2015) on game-based '
                           'learning; PISA 2018 (OECD).',
                           style: AppText.body,
@@ -114,13 +139,14 @@ class AboutScreen extends StatelessWidget {
                     padding: const EdgeInsets.fromLTRB(22, 22, 22, 26),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: const <Widget>[
+                      children: <Widget>[
                         Text(
                           'VERSION',
-                          style: AppText.monoLabel,
+                          style: AppText.monoLabel
+                              .copyWith(color: AppColors.coral),
                         ),
-                        SizedBox(height: 6),
-                        Text('Numetrail v0.1', style: AppText.body),
+                        const SizedBox(height: 6),
+                        const Text('Numetrail v1.0.0', style: AppText.body),
                       ],
                     ),
                   ),

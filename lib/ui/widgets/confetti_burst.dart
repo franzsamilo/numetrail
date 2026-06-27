@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/widgets.dart';
 
 import '../../design/colors.dart';
+import '../../design/motion.dart';
 
 /// Lightweight celebration confetti. Spawn one [ConfettiBurst] per screen
 /// and call [ConfettiBurstController.burst] on a correct answer.
@@ -52,6 +53,9 @@ class _ConfettiBurstState extends State<ConfettiBurst>
 
   void _burst({Offset? origin}) {
     if (!mounted) return;
+    // Respect "remove animations": skip the confetti shower (a vestibular
+    // trigger). Static success feedback — Numi, colour, SFX — still plays.
+    if (Motion.reduced(context)) return;
     final box = context.findRenderObject();
     if (box is! RenderBox) return;
     final size = box.size;

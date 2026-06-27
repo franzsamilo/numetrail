@@ -1652,23 +1652,34 @@ class _CompleteOverlay extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: <Widget>[
+                          // Earned-glyph medal — a tangible saffron "coin"
+                          // with a chunky ink rim and offset shadow, so
+                          // clearing the chapter hands the kid a reward that
+                          // reads as a prize, not a faint outline.
                           Container(
-                            width: 56,
-                            height: 56,
+                            width: 60,
+                            height: 60,
                             alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              color: AppColors.coral.withValues(alpha: 0.14),
+                            decoration: const BoxDecoration(
+                              color: AppColors.saffron,
                               shape: BoxShape.circle,
-                              border: Border.all(
-                                color: AppColors.coral.withValues(alpha: 0.45),
-                                width: 2,
+                              border: Border.fromBorderSide(
+                                BorderSide(
+                                    color: AppColors.canvasLine, width: 3),
                               ),
+                              boxShadow: <BoxShadow>[
+                                BoxShadow(
+                                  color: AppColors.canvasLine,
+                                  offset: Offset(0, 4),
+                                  blurRadius: 0,
+                                ),
+                              ],
                             ),
                             child: Text(
                               level.glyph,
                               style: AppText.headline.copyWith(
-                                fontSize: 28,
-                                color: AppColors.coral,
+                                fontSize: 30,
+                                color: AppColors.textOnPaper,
                                 height: 1,
                               ),
                             ),

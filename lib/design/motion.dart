@@ -1,4 +1,4 @@
-import 'package:flutter/animation.dart';
+import 'package:flutter/widgets.dart';
 
 class Motion {
   Motion._();
@@ -20,4 +20,13 @@ class Motion {
 
   /// Standard duration for cartoon entrances.
   static const Duration popIn = Duration(milliseconds: 320);
+
+  /// Calmer settle for staggered reveals — a touch longer than [popIn].
+  static const Duration settle = Duration(milliseconds: 420);
+
+  /// True when the OS "reduce motion" / "remove animations" accessibility
+  /// setting is on. Gate decorative loops and celebratory bursts on this;
+  /// keep essential state changes instant instead of animated.
+  static bool reduced(BuildContext context) =>
+      MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 }

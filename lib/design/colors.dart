@@ -100,6 +100,29 @@ class AppColors {
   static const skyDeep = canvasMuted;
 
   // ────────────────────────────────────────────────────────────────────────
+  // Semantic tints & overlays — named so call sites stop hand-rolling
+  // `.withValues(alpha: 0.14)` magic numbers that drifted screen to screen.
+  // ────────────────────────────────────────────────────────────────────────
+
+  /// Faint coral wash — behind glyph chips and active accents (~14%).
+  static const coralWash = Color(0x24E0612D);
+
+  /// Stronger coral tint — selected / emphasised state (~30%).
+  static const coralTint = Color(0x4DE0612D);
+
+  /// Saffron wash — partial-progress fill, sunny highlights (~30%).
+  static const saffronWash = Color(0x4DF0B23A);
+
+  /// Success wash — completed fill, correct halo (~22%).
+  static const successWash = Color(0x384F8F3E);
+
+  /// Hairline divider / inner border on paper — warm ink (~24%).
+  static const hairline = Color(0x3D2B1F14);
+
+  /// Modal scrim behind overlays and popups — warm dark (~58%).
+  static const scrim = Color(0x941A130C);
+
+  // ────────────────────────────────────────────────────────────────────────
   // Backwards-compat names (older code still references these directly).
   // Each one maps to a coherent slot in the Storybook Adventure palette.
   // ────────────────────────────────────────────────────────────────────────

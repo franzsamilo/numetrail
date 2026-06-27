@@ -2,6 +2,7 @@ import 'package:app_links/app_links.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' hide AuthState;
 
@@ -11,11 +12,16 @@ import 'core/audio/audio_service.dart';
 import 'core/auth/supabase_config.dart';
 import 'core/storage/hive_setup.dart';
 import 'design/colors.dart';
+import 'design/motion.dart';
 import 'state/auth_provider.dart';
 import 'state/player_provider.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // flutter_animate defaults entrances to a flat linear curve; ease every
+  // reveal app-wide so motion settles instead of marching. Effects that set
+  // their own curve (Numi's elasticOut, etc.) still win.
+  Animate.defaultCurve = Motion.ease;
   await initHive();
   // Kick the AudioService early so the lobby track is queued by the time
   // the home screen mounts. Failures here are non-fatal — the service

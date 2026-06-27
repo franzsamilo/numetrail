@@ -82,9 +82,9 @@ Play Console → **App content**:
 Play Console → **Main store listing**: paste the copy from
 [`store-listing.md`](./store-listing.md). Then upload the required graphics:
 
-- **App icon** 512×512 (resize `assets/icon/launcher.png`)
-- **Feature graphic** 1024×500
-- **2–8 phone screenshots** (capture from a device/emulator — see store-listing.md)
+- **App icon** 512×512 — ✅ provided → `docs/play-store/app-icon-512.png`
+- **Feature graphic** 1024×500 — ✅ provided → `docs/play-store/feature-graphic.png`
+- **2–8 phone screenshots** — ✅ provided → `docs/play-store/screenshots/` (capture instructions in store-listing.md if you want to retake them)
 
 App category: **Games → Educational**.
 
@@ -137,6 +137,6 @@ This proves the signed bundle is good before any production push.
 ## Current build facts
 
 - **Application ID:** `ph.school.numetrail` (permanent)
-- **Version:** `1.0.0+1`
+- **Version:** `1.0.0+2`
 - **Format:** Android App Bundle (`.aab`) — required for new Play apps
 - **Signing:** upload keystore via `android/key.properties` (git-ignored)

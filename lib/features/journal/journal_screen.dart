@@ -3,23 +3,29 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../design/colors.dart';
+import '../../design/spacing.dart';
 import '../../design/typography.dart';
 import '../../state/player_provider.dart';
 import '../../state/stats_provider.dart';
-import '../../ui/painters/paper_texture.dart';
+import '../../ui/painters/cartoon_backdrop.dart';
 import '../../ui/widgets/back_link.dart';
 import '../../ui/widgets/brass_button.dart';
 import '../../ui/widgets/codex_card.dart';
 import '../../ui/widgets/glyph_badge.dart';
+import '../../ui/widgets/outlined_text.dart';
 import 'csv_export.dart';
 
-/// Visible level collection — mirrors the six sub-levels the codex hub
-/// surfaces (A&S easy/medium/hard + M&D easy/medium/hard). The Grade 7 sets
-/// bonus chapter (id 1) and the legacy ERUNT levels (2/3/4, now redirected
-/// at the router level) aren't tracked here so the "Chapters" counter
-/// matches the playable lineup the cohort actually sees.
-const List<({String glyph, String label, int levelId})> _glyphSlots =
-    <({String glyph, String label, int levelId})>[
+/// One chapter slot in the progress grid. Each playable level is mastered in
+/// two games — the maze (`/play`) and Trail Run (`/run`, whose ids are the
+/// maze id + 100) — so we list both. Completion for either is just
+/// `player.levelsCompleted.contains(levelId)`.
+typedef _Slot = ({String glyph, String label, int levelId});
+
+/// The six maze sub-levels the codex hub surfaces (A&S easy/medium/hard +
+/// M&D easy/medium/hard). The Grade 7 sets bonus chapter (id 1) and the
+/// legacy ERUNT levels (2/3/4, redirected at the router level) aren't tracked
+/// here so the counters match the playable lineup the cohort actually sees.
+const List<_Slot> _mazeSlots = <_Slot>[
   (glyph: '+', label: 'Sunny Steps', levelId: 11),
   (glyph: '±', label: 'River Rapids', levelId: 12),
   (glyph: '+', label: 'Cloud Climb', levelId: 13),
@@ -27,6 +33,20 @@ const List<({String glyph, String label, int levelId})> _glyphSlots =
   (glyph: '÷', label: 'Cave Crystals', levelId: 22),
   (glyph: '÷', label: 'Mountain Peak', levelId: 23),
 ];
+
+/// The same six levels played as Trail Run (run id = maze id + 100). A&S runs
+/// share the '+' glyph; M&D runs use '×' / '÷'.
+const List<_Slot> _runSlots = <_Slot>[
+  (glyph: '+', label: 'Sunny Steps', levelId: 111),
+  (glyph: '+', label: 'River Rapids', levelId: 112),
+  (glyph: '+', label: 'Cloud Climb', levelId: 113),
+  (glyph: '×', label: 'Forest Trail', levelId: 121),
+  (glyph: '×', label: 'Cave Crystals', levelId: 122),
+  (glyph: '÷', label: 'Mountain Peak', levelId: 123),
+];
+
+/// All twelve chapter slots — both games — used for the aggregate counters.
+const List<_Slot> _allSlots = <_Slot>[..._mazeSlots, ..._runSlots];
 
 class JournalScreen extends ConsumerStatefulWidget {
   const JournalScreen({super.key});
@@ -73,11 +93,15 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
         ? 0.0
         : stats.map((s) => s.timeMs).reduce((a, b) => a + b) / total / 1000.0;
 
+    final chaptersDone = _allSlots
+        .where((s) => player.levelsCompleted.contains(s.levelId))
+        .length;
+
     return Container(
-      color: AppColors.leather900,
+      color: AppColors.canvas,
       child: Stack(
         children: <Widget>[
-          const Positioned.fill(child: PaperTexture()),
+          const Positioned.fill(child: CartoonBackdrop()),
           SafeArea(
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
@@ -87,13 +111,17 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                   const SizedBox(height: 4),
                   Text(
                     'CHAPTER · PROGRESS',
-                    style: AppText.monoLabel,
+                    style: AppText.monoLabel.copyWith(color: AppColors.coral),
                     overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: 8),
-                  Text('Your Progress', style: AppText.headline),
+                  OutlinedText(
+                    'Your Progress',
+                    style: AppText.cartoonTitle,
+                    maxLines: 1,
+                  ),
                   if (player.name.isNotEmpty) ...<Widget>[
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 6),
                     Text(
                       player.name,
                       style: AppText.body.copyWith(
@@ -103,7 +131,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                   ],
                   const SizedBox(height: 22),
 
-                  // -------- Levels done --------
+                  // -------- Chapters (both games) --------
                   CodexCard(
                     seed: 9,
                     padding: const EdgeInsets.fromLTRB(22, 22, 22, 26),
@@ -118,25 +146,23 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          '${_glyphSlots.where((s) => player.levelsCompleted.contains(s.levelId)).length} of ${_glyphSlots.length}',
+                          '$chaptersDone of ${_allSlots.length}',
                           style: AppText.headlineSmall.copyWith(
                             color: AppColors.textOnPaper,
                             fontSize: 22,
                           ),
                         ),
-                        const SizedBox(height: 14),
-                        Wrap(
-                          spacing: 14,
-                          runSpacing: 14,
-                          children: <Widget>[
-                            for (final slot in _glyphSlots)
-                              GlyphBadge(
-                                glyph: slot.glyph,
-                                label: slot.label,
-                                collected: player.levelsCompleted
-                                    .contains(slot.levelId),
-                              ),
-                          ],
+                        const SizedBox(height: 18),
+                        _GlyphSection(
+                          title: 'THE MAZE',
+                          slots: _mazeSlots,
+                          completed: player.levelsCompleted,
+                        ),
+                        const SizedBox(height: 20),
+                        _GlyphSection(
+                          title: 'TRAIL RUN',
+                          slots: _runSlots,
+                          completed: player.levelsCompleted,
                         ),
                       ],
                     ),
@@ -157,15 +183,17 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                           ),
                         ),
                         const SizedBox(height: 12),
+                        if (total > 0) ...<Widget>[
+                          _AccuracyHero(
+                            correct: correctCount,
+                            total: total,
+                            pct: pctCorrect,
+                          ),
+                          const SizedBox(height: AppSpace.md),
+                        ],
                         _StatLine(
                           label: 'Problems tried',
                           value: '$total',
-                        ),
-                        _StatLine(
-                          label: 'Right answers',
-                          value: total == 0
-                              ? '—'
-                              : '$correctCount  ·  $pctCorrect%',
                         ),
                         _StatLine(
                           label: 'Time per problem',
@@ -175,8 +203,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                         ),
                         _StatLine(
                           label: 'Levels done',
-                          value:
-                              '${_glyphSlots.where((s) => player.levelsCompleted.contains(s.levelId)).length} / ${_glyphSlots.length}',
+                          value: '$chaptersDone / ${_allSlots.length}',
                         ),
                         _StatLine(
                           label: 'Mistakes to review',
@@ -209,7 +236,8 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                     const SizedBox(height: 10),
                     Text(
                       'Play a level first to see your stats.',
-                      style: AppText.bodyOnLeather,
+                      style:
+                          AppText.body.copyWith(color: AppColors.textOnCanvas),
                       textAlign: TextAlign.center,
                     ),
                   ],
@@ -217,8 +245,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                     const SizedBox(height: 12),
                     Text(
                       'Save failed: $_exportError',
-                      style:
-                          AppText.bodyOnLeather.copyWith(color: AppColors.wax),
+                      style: AppText.body.copyWith(color: AppColors.error),
                       textAlign: TextAlign.center,
                     ),
                   ],
@@ -226,7 +253,8 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                     const SizedBox(height: 12),
                     Text(
                       'Saved — pick where to send it.',
-                      style: AppText.bodyOnLeather,
+                      style:
+                          AppText.body.copyWith(color: AppColors.textOnCanvas),
                       textAlign: TextAlign.center,
                     ),
                   ],
@@ -239,6 +267,61 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// A labelled run of glyph badges — one game's six chapters.
+class _GlyphSection extends StatelessWidget {
+  const _GlyphSection({
+    required this.title,
+    required this.slots,
+    required this.completed,
+  });
+
+  final String title;
+  final List<_Slot> slots;
+  final List<int> completed;
+
+  @override
+  Widget build(BuildContext context) {
+    final done = slots.where((s) => completed.contains(s.levelId)).length;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Row(
+          children: <Widget>[
+            Expanded(
+              child: Text(
+                title,
+                style: AppText.monoLabel.copyWith(color: AppColors.coral),
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            const SizedBox(width: 8),
+            Text(
+              '$done / ${slots.length}',
+              style: AppText.monoLabel.copyWith(
+                color: AppColors.textOnPaperDim,
+                fontSize: 11,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 14,
+          runSpacing: 14,
+          children: <Widget>[
+            for (final slot in slots)
+              GlyphBadge(
+                glyph: slot.glyph,
+                label: slot.label,
+                collected: completed.contains(slot.levelId),
+              ),
+          ],
+        ),
+      ],
     );
   }
 }
@@ -275,6 +358,124 @@ class _StatLine extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Headline accuracy block for the stats card: a big percentage and a banded
+/// progress bar (coral → amber → green as it climbs). The single number a
+/// teacher or judge glances at. Only rendered once there's data to show.
+class _AccuracyHero extends StatelessWidget {
+  const _AccuracyHero({
+    required this.correct,
+    required this.total,
+    required this.pct,
+  });
+
+  final int correct;
+  final int total;
+  final int pct;
+
+  @override
+  Widget build(BuildContext context) {
+    final band = pct >= 70
+        ? AppColors.success
+        : pct >= 40
+            ? AppColors.saffronDeep
+            : AppColors.coral;
+    return Semantics(
+      container: true,
+      excludeSemantics: true,
+      label: 'Accuracy $pct percent, $correct of $total correct',
+      child: Container(
+        padding: const EdgeInsets.all(AppSpace.md),
+        decoration: BoxDecoration(
+          color: AppColors.paperMuted,
+          borderRadius: BorderRadius.circular(AppSpace.radiusSm),
+          border: Border.all(color: AppColors.hairline, width: 1),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: <Widget>[
+                Text(
+                  '$pct',
+                  style: AppText.numeralLarge.copyWith(
+                    fontSize: 40,
+                    height: 1,
+                    color: band,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                Text(
+                  '%',
+                  style: AppText.numeralLarge.copyWith(
+                    fontSize: 20,
+                    color: band,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const Spacer(),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Text(
+                      'ACCURACY',
+                      style: AppText.monoLabel.copyWith(
+                        color: AppColors.textOnPaperDim,
+                      ),
+                    ),
+                    const SizedBox(height: AppSpace.xxs),
+                    Text(
+                      '$correct of $total correct',
+                      style: AppText.body.copyWith(
+                        color: AppColors.textOnPaperDim,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+            const SizedBox(height: AppSpace.sm),
+            _AccuracyBar(pct: pct, color: band),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Slim rounded progress bar — fills [pct]% in [color] over a muted track.
+class _AccuracyBar extends StatelessWidget {
+  const _AccuracyBar({required this.pct, required this.color});
+
+  final int pct;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(6),
+      child: SizedBox(
+        height: 10,
+        child: Stack(
+          children: <Widget>[
+            const Positioned.fill(
+              child: ColoredBox(color: AppColors.canvasMuted),
+            ),
+            FractionallySizedBox(
+              alignment: Alignment.centerLeft,
+              widthFactor: (pct / 100).clamp(0.0, 1.0),
+              child: ColoredBox(color: color),
+            ),
+          ],
+        ),
       ),
     );
   }

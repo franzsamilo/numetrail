@@ -4,6 +4,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../design/colors.dart';
+import '../../design/motion.dart';
 
 /// Imperative controller — call `burst(at:)` to fire saffron stars
 /// outward from a screen position. Wraps an internal stream the widget
@@ -58,6 +59,9 @@ class _StarBurstState extends State<StarBurst> with TickerProviderStateMixin {
   }
 
   void _spawn(Offset at) {
+    // Respect "remove animations": skip the flying particles (a vestibular
+    // trigger). The Numi reaction, colour change, and SFX still land.
+    if (Motion.reduced(context)) return;
     final rng = math.Random();
     for (var i = 0; i < 14; i++) {
       final angle = -math.pi / 2 + (rng.nextDouble() - 0.5) * math.pi * 0.9;

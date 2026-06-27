@@ -63,14 +63,26 @@ screenshots for you, but here's exactly what's needed:
 |---|---|---|
 | **App icon** | 512 × 512 PNG, 32-bit | ✅ **Provided** → `docs/play-store/app-icon-512.png` |
 | **Feature graphic** | 1024 × 500 PNG/JPG | ✅ **Provided** → `docs/play-store/feature-graphic.png` |
-| **Phone screenshots** | 2–8 images, PNG/JPG, 16:9 or 9:16, each side 320–3840 px | Capture from a real device or emulator (see below) |
+| **Phone screenshots** | 2–8 images, PNG/JPG, max side ≤ 2× min side, each side 320–3840 px | ✅ **6 provided** → `docs/play-store/screenshots/` (1080×2160, valid 2:1). See note below. |
 | **(Optional) 7" & 10" tablet screenshots** | — | Only if you want a tablet listing |
 | **(Optional) Promo video** | YouTube URL | Skippable |
 
 ### How to capture phone screenshots
 
-Run the app and grab 3–5 of the best screens (Home, the Maze mid-play, a problem
-panel, Trail Run, the Journal):
+**Six draft screenshots are already provided** in `docs/play-store/screenshots/`
+(`01-home`, `02-pretest`, `03-pick-group`, `04-levels`, `05-progress`,
+`06-welcome` — captured on an emulator, cropped to 1080×2160 so they pass Play's
+≤2:1 rule). They are upload-ready as-is.
+
+> **Recommended:** retake on a **real phone** during internal testing (Step 5).
+> The ambient sky animation only runs on a real device, so the decorative clouds
+> drift clear of the screen titles — in the headless-emulator captures the clouds
+> sit frozen over a few titles. The maze/Trail-Run *gameplay* screens also need a
+> real device, because the lesson video (which gates them) won't load on the
+> emulator. Good additions: the Maze mid-play, a maze problem popup, and Trail Run.
+
+To capture your own, run the app and grab the best screens (Home, the Maze
+mid-play, a problem panel, Trail Run, the Journal):
 
 ```
 # with a device/emulator connected:

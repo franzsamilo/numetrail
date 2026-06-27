@@ -10,12 +10,13 @@ import '../../design/colors.dart';
 import '../../design/typography.dart';
 import '../../state/player_provider.dart';
 import '../../state/stats_provider.dart';
-import '../../ui/painters/paper_texture.dart';
+import '../../ui/painters/cartoon_backdrop.dart';
 import '../../ui/widgets/animated_counter.dart';
 import '../../ui/widgets/brass_button.dart';
 import '../../ui/widgets/codex_card.dart';
 import '../../ui/widgets/confetti_burst.dart';
 import '../../ui/widgets/numi_mascot.dart';
+import '../../ui/widgets/outlined_text.dart';
 import '../play/problem_panel.dart';
 
 const String _testPoolName = 'erunt_test';
@@ -123,10 +124,10 @@ class _TestScreenState extends ConsumerState<TestScreen> {
       return _InvalidType(type: widget.type);
     }
     return Container(
-      color: AppColors.leather900,
+      color: AppColors.canvas,
       child: Stack(
         children: <Widget>[
-          const Positioned.fill(child: PaperTexture()),
+          const Positioned.fill(child: CartoonBackdrop()),
           SafeArea(
             child: FutureBuilder<void>(
               future: _ready,
@@ -237,14 +238,14 @@ class _ProgressBar extends StatelessWidget {
       child: Container(
         height: 9,
         decoration: BoxDecoration(
-          color: AppColors.parchment200,
-          border: Border.all(color: AppColors.ink100, width: 1),
+          color: AppColors.paperMuted,
+          border: Border.all(color: AppColors.canvasLine, width: 1),
         ),
         child: Align(
           alignment: Alignment.centerLeft,
           child: FractionallySizedBox(
             widthFactor: progress.clamp(0.0, 1.0),
-            child: Container(color: AppColors.brass500),
+            child: Container(color: AppColors.coral),
           ),
         ),
       ),
@@ -356,7 +357,7 @@ class _PaperLoading extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 40),
         child: Text(
           'Loading…',
-          style: AppText.bodyOnLeather,
+          style: AppText.body.copyWith(color: AppColors.textOnCanvas),
           textAlign: TextAlign.center,
         ),
       ),
@@ -375,15 +376,15 @@ class _TestMissing extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
-          Text(
+          const OutlinedText(
             'No questions',
-            style: AppText.displayOnLeather,
+            style: AppText.cartoonTitle,
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 10),
           Text(
             'No $type-test questions are bundled with this build.',
-            style: AppText.bodyOnLeather,
+            style: AppText.body.copyWith(color: AppColors.textOnCanvasDim),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 24),
@@ -406,25 +407,25 @@ class _InvalidType extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: AppColors.leather900,
+      color: AppColors.canvas,
       child: Stack(
         children: <Widget>[
-          const Positioned.fill(child: PaperTexture()),
+          const Positioned.fill(child: CartoonBackdrop()),
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 40),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
-                  Text(
+                  const OutlinedText(
                     'Unknown test',
-                    style: AppText.displayOnLeather,
+                    style: AppText.cartoonTitle,
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 10),
                   Text(
                     'No test type called "$type".',
-                    style: AppText.bodyOnLeather,
+                    style: AppText.body.copyWith(color: AppColors.textOnCanvasDim),
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 24),

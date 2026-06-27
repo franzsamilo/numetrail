@@ -9,10 +9,12 @@ import '../../design/colors.dart';
 import '../../design/prompt_text.dart';
 import '../../design/typography.dart';
 import '../../state/player_provider.dart';
-import '../../ui/painters/paper_texture.dart';
+import '../../ui/painters/cartoon_backdrop.dart';
 import '../../ui/widgets/back_link.dart';
 import '../../ui/widgets/brass_button.dart';
 import '../../ui/widgets/codex_card.dart';
+import '../../ui/widgets/numi_mascot.dart';
+import '../../ui/widgets/outlined_text.dart';
 
 /// "Echo rooms" — every wrong answer the player produced surfaces here as
 /// an [Echo] card with the problem prompt + explanation, ready for review.
@@ -47,10 +49,10 @@ class _ReflectionScreenState extends ConsumerState<ReflectionScreen> {
     final echoes = ref.watch(playerProvider.select((p) => p.echoes));
 
     return Container(
-      color: AppColors.leather900,
+      color: AppColors.canvas,
       child: Stack(
         children: <Widget>[
-          const Positioned.fill(child: PaperTexture()),
+          const Positioned.fill(child: CartoonBackdrop()),
           SafeArea(
             child: FutureBuilder<void>(
               future: _contentReady,
@@ -65,7 +67,8 @@ class _ReflectionScreenState extends ConsumerState<ReflectionScreen> {
                       const SizedBox(height: 12),
                       Text(
                         'CHAPTER · MISTAKES',
-                        style: AppText.monoLabel,
+                        style: AppText.monoLabel
+                            .copyWith(color: AppColors.coral),
                         overflow: TextOverflow.ellipsis,
                       ),
                       const SizedBox(height: 8),
@@ -123,7 +126,7 @@ class _Loading extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 32),
       child: Text(
         'Loading…',
-        style: AppText.bodyOnLeather,
+        style: AppText.body.copyWith(color: AppColors.textOnCanvas),
         textAlign: TextAlign.center,
       ),
     );
@@ -139,16 +142,18 @@ class _EmptyState extends StatelessWidget {
       seed: 31,
       padding: const EdgeInsets.fromLTRB(20, 22, 20, 22),
       child: Column(
-        children: const <Widget>[
-          Text(
+        children: <Widget>[
+          const NumiMascot(size: 88, mood: NumiMood.thinking),
+          const SizedBox(height: 12),
+          OutlinedText(
             'No mistakes yet',
-            style: AppText.display,
+            style: AppText.cartoonTitle,
             textAlign: TextAlign.center,
           ),
-          SizedBox(height: 8),
+          const SizedBox(height: 8),
           Text(
             'When you get one wrong, it will show up here so you can try it again.',
-            style: AppText.body,
+            style: AppText.body.copyWith(color: AppColors.textOnPaper),
             textAlign: TextAlign.center,
           ),
         ],
@@ -214,7 +219,7 @@ class _EchoCard extends StatelessWidget {
             const SizedBox(height: 14),
             Text(
               'Your answer: ${echo.wrongAnswer}',
-              style: AppText.numeral.copyWith(color: AppColors.wax),
+              style: AppText.numeral.copyWith(color: AppColors.error),
             ),
             const SizedBox(height: 12),
             PromptText(
@@ -227,7 +232,7 @@ class _EchoCard extends StatelessWidget {
           ] else
             Text(
               'Your answer: ${echo.wrongAnswer}',
-              style: AppText.numeral.copyWith(color: AppColors.wax),
+              style: AppText.numeral.copyWith(color: AppColors.error),
             ),
           if (!echo.reviewed) ...<Widget>[
             const SizedBox(height: 12),
