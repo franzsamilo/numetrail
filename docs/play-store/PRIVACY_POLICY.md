@@ -1,9 +1,9 @@
 # Privacy Policy — Numetrail
 
-**Effective date:** _<fill in the date you publish>_
+**Effective date:** June 27, 2026
 **App:** Numetrail (`ph.school.numetrail`)
 **Publisher:** Antique National School — Numetrail research team
-**Contact:** _<REPLACE with a real monitored email, e.g. a project Gmail>_
+**Contact:** sssamilofranz@gmail.com
 
 > Host this page at a **public URL** (GitHub Pages, Google Sites, or any web host)
 > and paste that URL into Play Console → **App content → Privacy policy**. Google
@@ -84,4 +84,4 @@ If this policy changes, we will update this page and the "Effective date" above.
 
 ## Contact
 
-Questions about this policy: _<REPLACE with a real monitored email>_
+Questions about this policy: sssamilofranz@gmail.com

@@ -49,7 +49,7 @@ third-party advertising and uses no tracking SDKs.
 
 - **App category:** Games → **Educational**
 - **Tags:** education, math, kids learning (pick from Play's suggestions)
-- **Email:** _<a real monitored email — required>_
+- **Email:** sssamilofranz@gmail.com
 - **Website / Privacy policy URL:** _<the URL where you host PRIVACY_POLICY.md>_
 
 ---
