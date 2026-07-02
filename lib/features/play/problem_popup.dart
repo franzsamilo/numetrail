@@ -397,8 +397,12 @@ class _NumberPadState extends State<_NumberPad> {
   }
 
   void _submit() {
-    if (widget.controller.text.isEmpty) return;
-    widget.onSubmit(widget.controller.text);
+    // A lone '-' (sign toggled on an empty field) is not a real answer: it
+    // parses to null and would grade wrong. Require a parseable number,
+    // matching the grader.
+    final text = widget.controller.text;
+    if (num.tryParse(text) == null) return;
+    widget.onSubmit(text);
   }
 
   @override
@@ -499,7 +503,7 @@ class _SubmitKey extends StatelessWidget {
     return ValueListenableBuilder<TextEditingValue>(
       valueListenable: controller,
       builder: (context, value, _) {
-        final hasAnswer = value.text.isNotEmpty;
+        final hasAnswer = num.tryParse(value.text) != null;
         final key = _Key(spec: _KeySpec.submit('✓', onSubmit));
         if (!hasAnswer) return key;
         return key.animate(onPlay: (c) => c.repeat(reverse: true)).scaleXY(

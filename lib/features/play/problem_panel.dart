@@ -382,9 +382,33 @@ class _NumberPadState extends State<_NumberPad> {
     HapticFeedback.selectionClick();
   }
 
+  /// Toggles a leading ASCII minus on the input. Many ERUNT test answers are
+  /// negative (−5, −7, −12 …) and the custom pad replaces the system keyboard,
+  /// so without this key those questions are unanswerable. Mirrors the in-maze
+  /// popup pad so both inputs behave identically.
+  void _toggleSign() {
+    final cur = widget.controller.text;
+    final String next;
+    if (cur.startsWith('-')) {
+      next = cur.substring(1);
+    } else {
+      if (cur.length >= _maxLen) return;
+      next = '-$cur';
+    }
+    widget.controller.value = TextEditingValue(
+      text: next,
+      selection: TextSelection.collapsed(offset: next.length),
+    );
+    HapticFeedback.selectionClick();
+  }
+
   void _submit() {
-    if (widget.controller.text.isEmpty) return;
-    widget.onSubmit(widget.controller.text);
+    // A lone '-' (sign toggled on an empty field) is not a real answer: it
+    // parses to null, grades wrong, and in the test would irrevocably consume
+    // a research question. Require a parseable number, matching the grader.
+    final text = widget.controller.text;
+    if (num.tryParse(text) == null) return;
+    widget.onSubmit(text);
   }
 
   @override
@@ -453,6 +477,16 @@ class _NumberPadState extends State<_NumberPad> {
               ),
             ),
             const SizedBox(width: 6),
+            Expanded(
+              child: _Key(
+                spec: _KeySpec.action(
+                  '−',
+                  _toggleSign,
+                  semanticLabel: 'Toggle sign',
+                ),
+              ),
+            ),
+            const SizedBox(width: 6),
             Expanded(child: _Key(spec: _KeySpec.digit('0', _tap))),
             const SizedBox(width: 6),
             Expanded(
@@ -481,7 +515,7 @@ class _SubmitKey extends StatelessWidget {
     return ValueListenableBuilder<TextEditingValue>(
       valueListenable: controller,
       builder: (context, value, _) {
-        final hasAnswer = value.text.isNotEmpty;
+        final hasAnswer = num.tryParse(value.text) != null;
         final key = _Key(spec: _KeySpec.submit('✓', onSubmit));
         if (!hasAnswer) return key;
         return key.animate(onPlay: (c) => c.repeat(reverse: true)).scaleXY(
