@@ -1,0 +1,818 @@
+<title>Does Numetrail Use AI?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+:root {
+  --ground:      #FAFAF7;
+  --surface:     #FFFFFF;
+  --surface-alt: #F2F3EF;
+  --ink:         #1B1E1A;
+  --ink-soft:    #5C6159;
+  --ink-faint:   #878C82;
+  --rule:        #DEE0D8;
+  --rule-soft:   #EAEBE5;
+  --verified:    #2F6B4B;
+  --verified-bg: #E9F1EC;
+  --disclosed:   #8A6212;
+  --disclosed-bg:#F5EEDF;
+  --code-bg:     #F4F5F0;
+
+  --fs-xs:   0.7rem;
+  --fs-sm:   0.8125rem;
+  --fs-base: 1.0625rem;
+  --fs-lg:   1.1875rem;
+  --fs-xl:   1.5rem;
+  --fs-2xl:  2rem;
+  --fs-3xl:  3rem;
+
+  --measure: 68ch;
+  --rail: 4.75rem;
+
+  --sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground:      #141713;
+    --surface:     #1B1F1A;
+    --surface-alt: #212620;
+    --ink:         #E7EAE3;
+    --ink-soft:    #A0A69A;
+    --ink-faint:   #7A8074;
+    --rule:        #2F352D;
+    --rule-soft:   #262B24;
+    --verified:    #74C295;
+    --verified-bg: #1B2A21;
+    --disclosed:   #D9AC55;
+    --disclosed-bg:#2A2418;
+    --code-bg:     #1F241E;
+  }
+}
+
+:root[data-theme="dark"] {
+  --ground:      #141713;
+  --surface:     #1B1F1A;
+  --surface-alt: #212620;
+  --ink:         #E7EAE3;
+  --ink-soft:    #A0A69A;
+  --ink-faint:   #7A8074;
+  --rule:        #2F352D;
+  --rule-soft:   #262B24;
+  --verified:    #74C295;
+  --verified-bg: #1B2A21;
+  --disclosed:   #D9AC55;
+  --disclosed-bg:#2A2418;
+  --code-bg:     #1F241E;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--fs-base);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem 6rem; }
+
+/* ---- masthead ---- */
+.masthead {
+  padding: 5rem 0 2.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+.eyebrow {
+  font-family: var(--sans);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 0 0 1.5rem;
+}
+h1 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(2.25rem, 6vw, var(--fs-3xl));
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin: 0 0 1.25rem;
+  max-width: 16ch;
+}
+.standfirst {
+  font-family: var(--serif);
+  font-size: clamp(1.125rem, 2.4vw, 1.375rem);
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 56ch;
+  margin: 0;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem 2rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule-soft);
+}
+.fact dt {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 0 0 0.35rem;
+}
+.fact dd { margin: 0; font-family: var(--mono); font-size: var(--fs-sm); color: var(--ink); word-break: break-word; }
+
+/* ---- verdict ---- */
+.verdicts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+  margin: 3.5rem 0 1rem;
+}
+.verdict {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  animation: rise 0.5s cubic-bezier(.2,.7,.3,1) both;
+}
+.verdict:nth-child(2) { animation-delay: 0.09s; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .verdict { animation: none; }
+}
+.verdict .q {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin: 0;
+  max-width: 34ch;
+}
+.verdict .a {
+  font-family: var(--serif);
+  font-size: 3.25rem;
+  line-height: 0.95;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+.verdict .tag {
+  display: inline-flex;
+  align-self: flex-start;
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.6rem;
+  border-radius: 2px;
+}
+.verdict .note { margin: 0; font-size: var(--fs-sm); color: var(--ink-soft); }
+.v-no  .a { color: var(--verified); }
+.v-no  .tag { background: var(--verified-bg); color: var(--verified); }
+.v-yes .a { color: var(--disclosed); }
+.v-yes .tag { background: var(--disclosed-bg); color: var(--disclosed); }
+
+.lede {
+  font-family: var(--serif);
+  font-size: var(--fs-lg);
+  line-height: 1.6;
+  max-width: var(--measure);
+  color: var(--ink);
+  margin: 2.25rem 0 0;
+}
+
+/* ---- sections with citation rail ---- */
+.sec {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, var(--measure));
+  gap: 0 2rem;
+  padding-top: 4.5rem;
+}
+.sec > .rail {
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  color: var(--ink-faint);
+  padding-top: 0.55rem;
+  border-top: 2px solid var(--ink);
+  text-align: left;
+  align-self: start;
+  position: sticky;
+  top: 1.5rem;
+}
+.sec > .col { min-width: 0; }
+
+@media (max-width: 900px) {
+  .sec { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .sec > .rail { position: static; margin-bottom: 1rem; }
+}
+
+h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.6rem, 4vw, var(--fs-2xl));
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  margin: 0 0 1.5rem;
+}
+h3 {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: var(--fs-lg);
+  line-height: 1.3;
+  text-wrap: balance;
+  margin: 2.75rem 0 0.9rem;
+}
+h4 {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: var(--fs-base);
+  margin: 2rem 0 0.7rem;
+}
+p { margin: 0 0 1.15rem; max-width: var(--measure); }
+strong { font-weight: 600; }
+em { font-style: italic; }
+
+ul, ol { margin: 0 0 1.15rem; padding-left: 1.35rem; max-width: var(--measure); }
+li { margin-bottom: 0.55rem; }
+li::marker { color: var(--ink-faint); }
+
+code {
+  font-family: var(--mono);
+  font-size: 0.875em;
+  background: var(--code-bg);
+  padding: 0.12em 0.36em;
+  border-radius: 2px;
+  word-break: break-word;
+}
+
+/* ---- code listings ---- */
+.listing {
+  margin: 1.75rem 0;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+.listing figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.55rem 0.9rem;
+  border-bottom: 1px solid var(--rule);
+  background: var(--surface-alt);
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+}
+.listing .path { color: var(--verified); font-weight: 500; word-break: break-all; }
+.listing .ln { color: var(--ink-faint); letter-spacing: 0.04em; text-transform: uppercase; }
+.listing pre {
+  margin: 0;
+  padding: 1rem 0.9rem;
+  overflow-x: auto;
+  background: var(--code-bg);
+}
+.listing code {
+  background: none;
+  padding: 0;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  color: var(--ink);
+  white-space: pre;
+}
+
+/* ---- tables ---- */
+.tablewrap { overflow-x: auto; margin: 1.5rem 0 1.75rem; border: 1px solid var(--rule); background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: var(--fs-sm); }
+th, td { text-align: left; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--rule-soft); vertical-align: top; }
+thead th {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--rule);
+  white-space: nowrap;
+}
+tbody tr:last-child td { border-bottom: none; }
+td code { font-size: 0.82em; }
+.num-col { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+tfoot td { font-weight: 600; border-top: 1px solid var(--rule); background: var(--surface-alt); }
+
+/* ---- evidence list ---- */
+.evidence { list-style: none; padding: 0; margin: 1.5rem 0; max-width: var(--measure); }
+.evidence > li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0 1rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--rule-soft);
+  margin: 0;
+}
+.evidence > li:last-child { border-bottom: 1px solid var(--rule-soft); }
+.evidence .n {
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  color: var(--verified);
+  padding-top: 0.15rem;
+}
+.evidence .t { min-width: 0; }
+.evidence .t > :last-child { margin-bottom: 0; }
+
+/* ---- pull quote / suggested wording ---- */
+.quote {
+  margin: 1.75rem 0;
+  padding: 1.5rem 1.6rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--disclosed);
+  max-width: var(--measure);
+}
+.quote p {
+  font-family: var(--serif);
+  font-size: var(--fs-lg);
+  line-height: 1.6;
+  margin: 0;
+}
+.quote p + p { margin-top: 1rem; }
+.quote .label {
+  display: block;
+  font-family: var(--sans);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--disclosed);
+  margin-bottom: 0.85rem;
+}
+
+.callout {
+  margin: 1.75rem 0;
+  padding: 1.25rem 1.5rem;
+  background: var(--verified-bg);
+  border-left: 3px solid var(--verified);
+  max-width: var(--measure);
+}
+.callout > :last-child { margin-bottom: 0; }
+.callout p { font-size: var(--fs-sm); }
+
+.summary {
+  margin: 1.5rem 0 0;
+  padding: 2rem 0 0;
+  border-top: 2px solid var(--ink);
+  max-width: var(--measure);
+}
+.summary p {
+  font-family: var(--serif);
+  font-size: clamp(1.125rem, 2.4vw, 1.3125rem);
+  line-height: 1.58;
+  margin: 0;
+}
+
+footer {
+  margin-top: 5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  font-size: var(--fs-sm);
+  color: var(--ink-faint);
+  max-width: var(--measure);
+}
+footer code { font-size: 0.85em; }
+</style>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">Antique National School · Research documentation</p>
+  <h1>Does Numetrail Use AI?</h1>
+  <p class="standfirst">A code-level account of how the app produces math questions — written so the claim can be checked line by line, not taken on trust.</p>
+
+  <dl class="facts">
+    <div class="fact"><dt>App</dt><dd>ph.school.numetrail</dd></div>
+    <div class="fact"><dt>Repository</dt><dd>franzsamilo/numetrail · main</dd></div>
+    <div class="fact"><dt>Documented at</dt><dd>commit bf235f6</dd></div>
+    <div class="fact"><dt>Date</dt><dd>19 August 2026</dd></div>
+  </dl>
+</header>
+
+<section class="verdicts">
+  <div class="verdict v-no">
+    <span class="tag">At runtime</span>
+    <p class="q">Does the app use AI to generate or randomize math problems while a student plays?</p>
+    <p class="a">No</p>
+    <p class="note">No AI model runs in the app. Not at install, not at runtime, not ever.</p>
+  </div>
+  <div class="verdict v-yes">
+    <span class="tag">In development</span>
+    <p class="q">Was AI used while building the app?</p>
+    <p class="a">Yes</p>
+    <p class="note">As a coding assistant that helped write the app's source code. It did not author the math content that ships to students.</p>
+  </div>
+</section>
+
+<p class="lede">The math problems in Numetrail are hand-authored, fixed, and bundled into the app. The app decides which of those pre-written problems to show using an ordinary rule-based algorithm with pseudo-random sampling — the same kind of <code>Random()</code> call any program uses to shuffle a deck of cards. That is <em>randomization</em>, not <em>AI generation</em>.</p>
+
+<div class="sec">
+  <div class="rail">§ 1</div>
+  <div class="col">
+    <h2>Why the distinction matters for the paper</h2>
+    <p>These are two separate questions, and the answers differ. Keeping them apart is not pedantry — it protects the study.</p>
+    <p>“The app randomly selects from a validated item bank” is accurate and defensible. “The app uses AI to generate questions” would be inaccurate, and would invite a methodological objection the study does not deserve.</p>
+    <div class="callout">
+      <p><strong>The independent variable in this study is the game, not an AI tutor.</strong> The project's build specification lists “AI tutoring” explicitly under non-goals for v1.</p>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="rail">§ 2</div>
+  <div class="col">
+    <h2>Where the questions actually come from</h2>
+
+    <h3>They are static JSON files bundled in the APK</h3>
+    <p>All math content lives in <code>assets/content/problems/</code> as plain JSON. These files are written by hand, committed to git, and compiled into the app package. They do not change after the app is built.</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>File</th><th class="num-col">Items</th><th>Used for</th></tr></thead>
+        <tbody>
+          <tr><td><code>basic_ops_grade7.json</code></td><td class="num-col">44</td><td>Addition &amp; subtraction levels (11, 12, 13)</td></tr>
+          <tr><td><code>multiplication_grade7.json</code></td><td class="num-col">30</td><td>Multiplication &amp; division levels (21, 22)</td></tr>
+          <tr><td><code>division_grade7.json</code></td><td class="num-col">30</td><td>Division-focused level (23)</td></tr>
+          <tr><td><code>sets_grade7.json</code></td><td class="num-col">20</td><td>Bonus Grade 7 MELC sets level (1)</td></tr>
+          <tr><td><code>erunt_test.json</code></td><td class="num-col">16</td><td>Standardized pre-test and post-test</td></tr>
+        </tbody>
+        <tfoot><tr><td>Total</td><td class="num-col">140</td><td></td></tr></tfoot>
+      </table>
+    </div>
+
+    <p>Every item has the same fixed shape. This is a real, unmodified entry — the first problem in the addition pool:</p>
+    <figure class="listing">
+<figcaption><span class="path">assets/content/problems/basic_ops_grade7.json</span><span class="ln">first entry</span></figcaption>
+<pre><code>{
+  "id": "ops-add-001",
+  "skill": "ops.add",
+  "difficulty": 1,
+  "prompt": "7 + 5 = ?",
+  "type": "numeric",
+  "answer": 12,
+  "hint": "Start at 7 and count up 5 more.",
+  "explanation": "Start at 7. Count up five times: 8, 9, 10, 11, 12.
+                  So 7 + 5 = 12. If you have 7 candies and a friend
+                  gives you 5 more, you have 12 candies."
+}</code></pre>
+</figure>
+    <p>The <code>prompt</code>, the <code>answer</code>, the <code>hint</code>, and the <code>explanation</code> are all written in advance by a person. Nothing about that text is produced by a model on the student's phone.</p>
+
+    <h3>They are loaded once, from disk, at startup</h3>
+    <p>The content loader reads those files out of the app bundle and caches them in memory. The list of files it will load is hard-coded — the app cannot pull in content from anywhere else.</p>
+    <figure class="listing">
+<figcaption><span class="path">lib/core/content/content_loader.dart</span><span class="ln">lines 31–37</span></figcaption>
+<pre><code>static const List&lt;String&gt; _poolNames = [
+  'sets_grade7',
+  'basic_ops_grade7',
+  'multiplication_grade7',
+  'division_grade7',
+  'erunt_test',
+];</code></pre>
+</figure>
+    <figure class="listing">
+<figcaption><span class="path">lib/core/content/content_loader.dart</span><span class="ln">lines 60–74</span></figcaption>
+<pre><code>for (final poolName in _poolNames) {
+  if (_pools.containsKey(poolName)) continue;
+  final path = 'assets/content/problems/$poolName.json';
+  try {
+    final raw = await rootBundle.loadString(path);
+    final list = jsonDecode(raw) as List&lt;dynamic&gt;;
+    _pools[poolName] = list
+        .map((e) =&gt; Problem.fromJson(e as Map&lt;String, dynamic&gt;))
+        .toList();
+  } catch (e) { /* logged, non-fatal */ }
+}</code></pre>
+</figure>
+    <p><code>rootBundle.loadString</code> reads a file that was packaged inside the APK. There is no network call, no server, no API key.</p>
+
+    <h3>Selection is a deterministic algorithm, not a model</h3>
+    <p>The single function that decides which problem a student sees next is <code>pickNextProblem</code>. It is 68 lines of ordinary Dart, and its entire logic is:</p>
+    <ol>
+      <li><strong>Filter</strong> the pool by the level's configured skills, id prefix, and difficulty range.</li>
+      <li><strong>Drop</strong> any problem the student saw recently — a rolling window of the last 15 item IDs — so a run doesn't repeat questions. If dropping them would empty the pool, the filter is ignored rather than failing.</li>
+      <li><strong>Prefer</strong> the target difficulty; if no item matches, walk outward ±1, then ±2.</li>
+      <li><strong>Pick uniformly at random</strong> from whatever survives.</li>
+    </ol>
+    <figure class="listing">
+<figcaption><span class="path">lib/core/game/problem_engine.dart</span><span class="ln">lines 50–68</span></figcaption>
+<pre><code>final rng = random ?? math.Random();
+final recent = recentIds.toSet();
+
+final candidates = filtered.where((p) =&gt; !recent.contains(p.id)).toList();
+final source = candidates.isEmpty ? filtered : candidates;
+
+if (preferredDifficulty != null) {
+  // Walk outward from the target — exact match first, then ±1, then ±2.
+  for (final delta in const &lt;int&gt;[0, 1, -1, 2, -2]) {
+    final d = preferredDifficulty + delta;
+    if (d &lt; 1 || d &gt; 3) continue;
+    final matching = source.where((p) =&gt; p.difficulty == d).toList();
+    if (matching.isNotEmpty) {
+      return matching[rng.nextInt(matching.length)];
+    }
+  }
+}
+
+return source[rng.nextInt(source.length)];</code></pre>
+</figure>
+    <p><code>math.Random()</code> is Dart's standard pseudo-random number generator. <code>rng.nextInt(n)</code> returns an index. The function then returns a problem <strong>that already existed in the JSON file</strong>. It never composes a new question, never invents numbers, never calls out to anything.</p>
+    <p>Note also the <code>random</code> parameter: the generator can be seeded, which is how the behavior is unit-tested deterministically. A system driven by an AI model could not be tested that way.</p>
+
+    <h3>Difficulty ramps by position, on a fixed rule</h3>
+    <p>Which difficulty is requested depends only on how far into the level the student is:</p>
+    <figure class="listing">
+<figcaption><span class="path">lib/core/game/problem_engine.dart</span><span class="ln">lines 82–86</span></figcaption>
+<pre><code>int difficultyForCheckpoint(int checkpointIndex) {
+  if (checkpointIndex &lt;= 1) return 1;   // checkpoints 1–2: warm-up
+  if (checkpointIndex &lt;= 3) return 2;   // checkpoints 3–4: build
+  return 3;                             // checkpoint 5: hardest
+}</code></pre>
+</figure>
+    <p>Each level's allowed skills and difficulty band are declared in its own JSON file, not decided by the app:</p>
+    <figure class="listing">
+<figcaption><span class="path">assets/content/levels/level_11.json</span><span class="ln">excerpt</span></figcaption>
+<pre><code>{
+  "id": 11,
+  "name": "Sunny Steps",
+  "problemPool": "basic_ops_grade7",
+  "skillFilter": ["ops.add", "ops.subtract"],
+  "difficultyMin": 1,
+  "difficultyMax": 2
+}</code></pre>
+</figure>
+    <p>So “Sunny Steps” can only ever serve addition and subtraction items of difficulty 1–2 from the 44-item basic-ops pool. The content boundary is authored, not inferred.</p>
+
+    <h3>The one thing that <em>is</em> computed at runtime — and it still isn't AI</h3>
+    <p>In <strong>Trail Run</strong>, the second game mode, numeric problems appear as three tappable answer tiles. The two wrong tiles are computed from the correct answer by a fixed arithmetic rule — off-by-one, sign-flip, off-by-ten — because those mirror the mistakes students actually make:</p>
+    <figure class="listing">
+<figcaption><span class="path">lib/core/game/sprint_choices.dart</span><span class="ln">lines 42–50</span></figcaption>
+<pre><code>final candidates = &lt;int&gt;[
+  n + 1,
+  n - 1,
+  if (n != 0) -n,
+  n + 2,
+  n - 2,
+  n + 10,
+  n - 10,
+];</code></pre>
+</figure>
+    <p>This is procedural generation of <em>distractors</em> by a seven-line rule. It is fully deterministic given a seed, and it is worth one sentence in the methodology — but it is arithmetic, not a model.</p>
+
+    <h3>The pre-test and post-test are not randomized at all</h3>
+    <p>This is the most important point for the study's validity, and it is worth stating explicitly in the paper.</p>
+    <p>The assessment screen serves <code>erunt_test.json</code> in file order, with no shuffling and no random selection:</p>
+    <figure class="listing">
+<figcaption><span class="path">lib/features/test/test_screen.dart</span></figcaption>
+<pre><code>const String _testPoolName = 'erunt_test';          // line 22
+
+_pool = ContentLoader.instance.problemPool(_testPoolName);   // line 61
+final problem = _pool[_index];                               // line 79</code></pre>
+</figure>
+    <p><code>_pool[_index]</code> walks the list 0, 1, 2, … — there is no call to <code>pickNextProblem</code> anywhere in this screen. Every student, on every device, sees <strong>the same 16 items in the same order</strong>, in both the pre-test and the post-test:</p>
+    <figure class="listing">
+<figcaption><span class="path">assets/content/problems/erunt_test.json</span><span class="ln">item order</span></figcaption>
+<pre><code>erunt-add-01 … erunt-add-04     4 addition
+erunt-sub-01 … erunt-sub-04     4 subtraction
+erunt-mul-01 … erunt-mul-04     4 multiplication
+erunt-div-01 … erunt-div-04     4 division</code></pre>
+</figure>
+    <div class="callout">
+      <p>Randomization exists only in the <em>gameplay practice</em> portion. The <em>measurement instrument</em> is a fixed, standardized, balanced 16-item form — exactly what a pre-test / post-test design requires.</p>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="rail">§ 3</div>
+  <div class="col">
+    <h2>Proof that no AI runs inside the app</h2>
+    <p>Four independent lines of evidence. Any one of them alone would be suggestive; together they close the question.</p>
+
+    <ol class="evidence">
+      <li>
+        <span class="n">01</span>
+        <div class="t">
+          <h4>There is no AI library in the dependency list</h4>
+          <p>The complete runtime dependency set:</p>
+          <figure class="listing">
+<figcaption><span class="path">pubspec.yaml</span><span class="ln">dependencies</span></figcaption>
+<pre><code>flutter_riverpod: ^2.5.1         # state management
+go_router: ^14.6.1               # navigation
+hive / hive_flutter              # on-device storage
+flutter_math_fork: ^0.7.4        # renders math notation
+flutter_svg, flutter_animate     # graphics, animation
+csv, share_plus, path_provider   # research CSV export
+youtube_player_flutter           # lesson videos
+url_launcher
+supabase_flutter, app_links      # optional Google sign-in
+audioplayers                     # music and sound effects</code></pre>
+</figure>
+          <p>No <code>openai</code>, no <code>anthropic</code>, no <code>google_generative_ai</code>, no ML runtime, no on-device model file. A model cannot run without one of these.</p>
+        </div>
+      </li>
+      <li>
+        <span class="n">02</span>
+        <div class="t">
+          <h4>There is no AI model file in the app bundle</h4>
+          <p><code>assets/</code> contains only fonts, PNG sprites, SVG glyphs, WAV audio, and the JSON content described above. No <code>.tflite</code>, <code>.onnx</code>, or weights of any kind.</p>
+        </div>
+      </li>
+      <li>
+        <span class="n">03</span>
+        <div class="t">
+          <h4>The app makes exactly three kinds of network call, all unrelated to content</h4>
+          <ul>
+            <li><strong>Supabase</strong> — optional Google sign-in only; students can tap “Continue as Guest” and never touch it</li>
+            <li><strong>YouTube</strong> — the embedded lesson video player</li>
+            <li><strong>Avatar images</strong> — profile photo loading after Google sign-in</li>
+          </ul>
+          <p>Nothing fetches a question. Nothing sends a student's answer anywhere.</p>
+        </div>
+      </li>
+      <li>
+        <span class="n">04</span>
+        <div class="t">
+          <h4>The app works fully offline</h4>
+          <p>Put the phone in airplane mode and every level is still playable, because the questions are already on the device. If an AI service were generating them, that would be impossible. The published privacy policy already states this: <em>“Numetrail is an offline-first educational math game… contains no analytics or tracking SDKs.”</em></p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="rail">§ 4</div>
+  <div class="col">
+    <h2>Where AI <em>was</em> used — the honest disclosure</h2>
+    <p>The app's <strong>source code</strong> was written with the help of an AI coding assistant, used the way a developer uses an IDE or a pair programmer. This is visible in the git history and was never hidden: <strong>18 of the 19 commits carry a <code>Co-Authored-By</code> trailer.</strong></p>
+    <figure class="listing">
+<figcaption><span class="path">terminal</span><span class="ln">verification</span></figcaption>
+<pre><code>$ git log --format='%b' | grep -c "Co-Authored-By"
+18</code></pre>
+</figure>
+
+    <p>What that does and does not mean:</p>
+    <ul>
+      <li><strong>It means:</strong> AI assisted in writing Dart code — the maze renderer, the state management, the UI widgets, the CSV export.</li>
+      <li><strong>It does not mean:</strong> AI generates the math questions students answer. The 140 items are static JSON authored and reviewed by the team. The git history shows that human review explicitly — commit <code>aa0d3c9</code>, <em>“fix(content): T4 review (sets-005 hint, sets-009 hint/explanation/difficulty)”</em>, is a person correcting item content by hand.</li>
+      <li><strong>It does not mean:</strong> AI is a component of the intervention being studied.</li>
+    </ul>
+
+    <h3>Suggested wording for the paper</h3>
+    <p>For the methodology or limitations section — adapt as needed:</p>
+    <div class="quote">
+      <span class="label">Methodology</span>
+      <p>The Numetrail application contains no artificial-intelligence component. All 140 mathematics items are hand-authored, aligned to DepEd MELC Grade 7 competencies, and bundled with the application as static data. During gameplay the application selects items from these fixed pools using a deterministic rule-based algorithm with pseudo-random sampling, constrained by skill tag and a difficulty band that ramps with progress through each level; a rolling exclusion window prevents item repetition within a session. The pre-test and post-test are not randomized: both administer the same 16-item instrument — four items each for addition, subtraction, multiplication, and division — in a fixed order to every participant. The application operates entirely offline and makes no network request related to item content.</p>
+    </div>
+    <p>And, if the paper discloses development tooling:</p>
+    <div class="quote">
+      <span class="label">Development tooling</span>
+      <p>An AI coding assistant was used during software development to help author the application's source code. It was not used to generate, select, or adapt the mathematics items presented to participants, and no AI model executes within the deployed application.</p>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="rail">§ 5</div>
+  <div class="col">
+    <h2>Code ownership — verification points</h2>
+    <p>Every marker below is checkable by anyone with the repository.</p>
+
+    <h3>Application identity</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Marker</th><th>Value</th><th>Location</th></tr></thead>
+        <tbody>
+          <tr><td>Dart package name</td><td><code>numetrail</code></td><td><code>pubspec.yaml:1</code></td></tr>
+          <tr><td>Package description</td><td>“Grade 7 numeracy maze — Cartographer's Codex. Antique National School research artifact.”</td><td><code>pubspec.yaml:2</code></td></tr>
+          <tr><td>Android application ID</td><td><code>ph.school.numetrail</code></td><td><code>android/app/build.gradle.kts:39</code></td></tr>
+          <tr><td>Android namespace</td><td><code>ph.school.numetrail.numetrail</code></td><td><code>android/app/build.gradle.kts:23</code></td></tr>
+          <tr><td>Version</td><td><code>1.0.0+2</code></td><td><code>pubspec.yaml:4</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="listing">
+<figcaption><span class="path">android/app/src/main/kotlin/ph/school/numetrail/numetrail/MainActivity.kt</span></figcaption>
+<pre><code>package ph.school.numetrail.numetrail
+
+import io.flutter.embedding.android.FlutterActivity
+
+class MainActivity : FlutterActivity()</code></pre>
+</figure>
+    <p><code>ph.school.numetrail</code> is a reverse-DNS identifier the team chose. It is globally unique on the Play Store and cannot be shared with any other app.</p>
+
+    <h3>Every test file imports the project by name</h3>
+    <p>All 32 test files reference <code>package:numetrail/…</code>:</p>
+    <figure class="listing">
+<figcaption><span class="path">test/core/game/problem_engine_test.dart</span><span class="ln">lines 5–7</span></figcaption>
+<pre><code>import 'package:numetrail/core/game/problem_engine.dart';
+import 'package:numetrail/core/types/problem.dart';
+import 'package:numetrail/core/types/skill_tag.dart';</code></pre>
+</figure>
+    <p>The problem-selection logic is covered by unit tests that pin its behavior — empty pools, single-item pools, recent-ID avoidance, and fallback when the exclusion window covers everything:</p>
+    <figure class="listing">
+<figcaption><span class="path">test/core/game/problem_engine_test.dart</span><span class="ln">lines 34–42</span></figcaption>
+<pre><code>test('avoids recent ids when other options exist', () {
+  final pool = &lt;Problem&gt;[_p('a'), _p('b'), _p('c')];
+  final rng = math.Random(0);
+  for (var i = 0; i &lt; 25; i++) {
+    final out = pickNextProblem(
+        pool: pool, recentIds: const &lt;String&gt;['a'], random: rng);
+    expect(out!.id, isNot('a'));
+  }
+});</code></pre>
+</figure>
+    <p>Note <code>math.Random(0)</code> — a <strong>seeded</strong> generator. The selection algorithm produces identical output for identical seeds. That reproducibility is itself proof that no model is involved.</p>
+
+    <h3>Authored source, by module</h3>
+    <figure class="listing">
+<figcaption><span class="path">lib/</span><span class="ln">structure</span></figcaption>
+<pre><code>lib/
+├── core/
+│   ├── content/content_loader.dart   ← loads the JSON pools
+│   ├── game/problem_engine.dart      ← the selection algorithm
+│   ├── game/sprint_choices.dart      ← rule-based distractors
+│   ├── game/sprint_levels.dart       ← Trail Run catalog
+│   ├── game/pathfinding.dart         ← Bezier maze paths
+│   └── types/                        ← Problem, Level, AttemptLog…
+├── features/
+│   ├── play/        ← maze game (custom CustomPainter renderer)
+│   ├── sprint/      ← Trail Run game
+│   ├── test/        ← pre-test / post-test
+│   ├── journal/     ← progress + CSV export
+│   ├── lesson/      ← video lesson gate
+│   └── reflection/  ← review of missed items
+├── design/          ← color, typography, spacing tokens
+└── ui/widgets/      ← custom widgets (no stock Material components)</code></pre>
+</figure>
+    <p>74 Dart source files, 32 test files, 19 commits, all authored under the account <code>franzsamilo</code> for the Antique National School research team.</p>
+
+    <h3>Design documentation predates and governs the code</h3>
+    <p><code>CLAUDE.md</code> at the repository root is the project's build specification — game mechanics, design system, data model, content plan, MELC alignment, and the research deliverables. It names the team and lists the theoretical basis (Plass, Homer &amp; Kinzer, 2015; PISA 2018 / OECD). Additional design records live in <code>docs/superpowers/specs/</code>, dated 21 May through 24 June 2026.</p>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="rail">§ 6</div>
+  <div class="col">
+    <h2>The research data the app produces</h2>
+    <p>Numetrail logs one row per attempt and exports it as CSV through the device's share sheet. The column set is stable:</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Column</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>playerName</code></td><td>Name the student typed at first launch</td></tr>
+          <tr><td><code>levelId</code></td><td>Level or run identifier (maze 1–23; Trail Run 111–123)</td></tr>
+          <tr><td><code>problemId</code></td><td>Exact item, e.g. <code>ops-add-001</code> — traceable back to the JSON</td></tr>
+          <tr><td><code>skill</code></td><td>Competency tag, e.g. <code>ops.add</code></td></tr>
+          <tr><td><code>correct</code></td><td><code>true</code> / <code>false</code></td></tr>
+          <tr><td><code>timeMs</code></td><td>Milliseconds spent on that item</td></tr>
+          <tr><td><code>rankAtTime</code></td><td>Cartographer Rank (1–5) when answered</td></tr>
+          <tr><td><code>timestamp</code></td><td>Unix epoch milliseconds</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Because <code>problemId</code> is a stable identifier into a fixed item bank, item-level analysis is possible: per-item difficulty, per-competency mastery, and response latency can all be computed directly from the export.</p>
+    <div class="callout">
+      <p>That is only possible <em>because</em> the items are fixed rather than generated. A dynamically generated question would have no stable ID to analyze across students.</p>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="rail">§ 7</div>
+  <div class="col">
+    <h2>In one paragraph</h2>
+    <div class="summary">
+      <p>Numetrail contains no AI. Its 140 math problems are hand-written JSON files packaged inside the app; the app chooses which one to show using a short, testable, seedable algorithm that filters by skill and difficulty and then picks at random from what remains. The pre-test and post-test are not randomized at all — every student gets the same 16 items in the same order. An AI coding assistant helped write the app's <em>source code</em>, which is disclosed in the git history, but no AI model runs on a student's phone and no AI authored the math content used in the study.</p>
+    </div>
+
+    <footer>
+      <p>Every file path, line number, and code excerpt in this document is quoted from the Numetrail repository at commit <code>bf235f6</code> and can be verified directly against the source.</p>
+    </footer>
+  </div>
+</div>
+
+</div>
