@@ -1,0 +1,825 @@
+<title>Numetrail Engine &amp; Stack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+:root {
+  --ground:      #FAFAF7;
+  --surface:     #FFFFFF;
+  --surface-alt: #F2F3EF;
+  --ink:         #1B1E1A;
+  --ink-soft:    #5C6159;
+  --ink-faint:   #878C82;
+  --rule:        #DEE0D8;
+  --rule-soft:   #EAEBE5;
+  --verified:    #2F6B4B;
+  --verified-bg: #E9F1EC;
+  --disclosed:   #8A6212;
+  --disclosed-bg:#F5EEDF;
+  --code-bg:     #F4F5F0;
+
+  --fs-xs:   0.7rem;
+  --fs-sm:   0.8125rem;
+  --fs-base: 1.0625rem;
+  --fs-lg:   1.1875rem;
+  --fs-xl:   1.5rem;
+  --fs-2xl:  2rem;
+  --fs-3xl:  3rem;
+
+  --measure: 68ch;
+  --rail: 4.75rem;
+
+  --sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground:      #141713;
+    --surface:     #1B1F1A;
+    --surface-alt: #212620;
+    --ink:         #E7EAE3;
+    --ink-soft:    #A0A69A;
+    --ink-faint:   #7A8074;
+    --rule:        #2F352D;
+    --rule-soft:   #262B24;
+    --verified:    #74C295;
+    --verified-bg: #1B2A21;
+    --disclosed:   #D9AC55;
+    --disclosed-bg:#2A2418;
+    --code-bg:     #1F241E;
+  }
+}
+
+:root[data-theme="dark"] {
+  --ground:      #141713;
+  --surface:     #1B1F1A;
+  --surface-alt: #212620;
+  --ink:         #E7EAE3;
+  --ink-soft:    #A0A69A;
+  --ink-faint:   #7A8074;
+  --rule:        #2F352D;
+  --rule-soft:   #262B24;
+  --verified:    #74C295;
+  --verified-bg: #1B2A21;
+  --disclosed:   #D9AC55;
+  --disclosed-bg:#2A2418;
+  --code-bg:     #1F241E;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--fs-base);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem 6rem; }
+
+/* ---- masthead ---- */
+.masthead {
+  padding: 5rem 0 2.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+.eyebrow {
+  font-family: var(--sans);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 0 0 1.5rem;
+}
+h1 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(2.25rem, 6vw, var(--fs-3xl));
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin: 0 0 1.25rem;
+  max-width: 16ch;
+}
+.standfirst {
+  font-family: var(--serif);
+  font-size: clamp(1.125rem, 2.4vw, 1.375rem);
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 56ch;
+  margin: 0;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem 2rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule-soft);
+}
+.fact dt {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 0 0 0.35rem;
+}
+.fact dd { margin: 0; font-family: var(--mono); font-size: var(--fs-sm); color: var(--ink); word-break: break-word; }
+
+/* ---- verdict ---- */
+.verdicts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+  margin: 3.5rem 0 1rem;
+}
+.verdict {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  animation: rise 0.5s cubic-bezier(.2,.7,.3,1) both;
+}
+.verdict:nth-child(2) { animation-delay: 0.09s; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .verdict { animation: none; }
+}
+.verdict .q {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin: 0;
+  max-width: 34ch;
+}
+.verdict .a {
+  font-family: var(--serif);
+  font-size: 3.25rem;
+  line-height: 0.95;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+.verdict .tag {
+  display: inline-flex;
+  align-self: flex-start;
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.6rem;
+  border-radius: 2px;
+}
+.verdict .note { margin: 0; font-size: var(--fs-sm); color: var(--ink-soft); }
+.v-no  .a { color: var(--verified); }
+.v-no  .tag { background: var(--verified-bg); color: var(--verified); }
+.v-yes .a { color: var(--disclosed); }
+.v-yes .tag { background: var(--disclosed-bg); color: var(--disclosed); }
+
+.lede {
+  font-family: var(--serif);
+  font-size: var(--fs-lg);
+  line-height: 1.6;
+  max-width: var(--measure);
+  color: var(--ink);
+  margin: 2.25rem 0 0;
+}
+
+/* ---- sections with citation rail ---- */
+.sec {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, var(--measure));
+  gap: 0 2rem;
+  padding-top: 4.5rem;
+}
+.sec > .rail {
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  color: var(--ink-faint);
+  padding-top: 0.55rem;
+  border-top: 2px solid var(--ink);
+  text-align: left;
+  align-self: start;
+  position: sticky;
+  top: 1.5rem;
+}
+.sec > .col { min-width: 0; }
+
+@media (max-width: 900px) {
+  .sec { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .sec > .rail { position: static; margin-bottom: 1rem; }
+}
+
+h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.6rem, 4vw, var(--fs-2xl));
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  margin: 0 0 1.5rem;
+}
+h3 {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: var(--fs-lg);
+  line-height: 1.3;
+  text-wrap: balance;
+  margin: 2.75rem 0 0.9rem;
+}
+h4 {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: var(--fs-base);
+  margin: 2rem 0 0.7rem;
+}
+p { margin: 0 0 1.15rem; max-width: var(--measure); }
+strong { font-weight: 600; }
+em { font-style: italic; }
+
+ul, ol { margin: 0 0 1.15rem; padding-left: 1.35rem; max-width: var(--measure); }
+li { margin-bottom: 0.55rem; }
+li::marker { color: var(--ink-faint); }
+
+code {
+  font-family: var(--mono);
+  font-size: 0.875em;
+  background: var(--code-bg);
+  padding: 0.12em 0.36em;
+  border-radius: 2px;
+  word-break: break-word;
+}
+
+/* ---- code listings ---- */
+.listing {
+  margin: 1.75rem 0;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+.listing figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.55rem 0.9rem;
+  border-bottom: 1px solid var(--rule);
+  background: var(--surface-alt);
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+}
+.listing .path { color: var(--verified); font-weight: 500; word-break: break-all; }
+.listing .ln { color: var(--ink-faint); letter-spacing: 0.04em; text-transform: uppercase; }
+.listing pre {
+  margin: 0;
+  padding: 1rem 0.9rem;
+  overflow-x: auto;
+  background: var(--code-bg);
+}
+.listing code {
+  background: none;
+  padding: 0;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  color: var(--ink);
+  white-space: pre;
+}
+
+/* ---- tables ---- */
+.tablewrap { overflow-x: auto; margin: 1.5rem 0 1.75rem; border: 1px solid var(--rule); background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: var(--fs-sm); }
+th, td { text-align: left; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--rule-soft); vertical-align: top; }
+thead th {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--rule);
+  white-space: nowrap;
+}
+tbody tr:last-child td { border-bottom: none; }
+td code { font-size: 0.82em; }
+.num-col { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+tfoot td { font-weight: 600; border-top: 1px solid var(--rule); background: var(--surface-alt); }
+
+/* ---- evidence list ---- */
+.evidence { list-style: none; padding: 0; margin: 1.5rem 0; max-width: var(--measure); }
+.evidence > li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0 1rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--rule-soft);
+  margin: 0;
+}
+.evidence > li:last-child { border-bottom: 1px solid var(--rule-soft); }
+.evidence .n {
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  color: var(--verified);
+  padding-top: 0.15rem;
+}
+.evidence .t { min-width: 0; }
+.evidence .t > :last-child { margin-bottom: 0; }
+
+/* ---- pull quote / suggested wording ---- */
+.quote {
+  margin: 1.75rem 0;
+  padding: 1.5rem 1.6rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--disclosed);
+  max-width: var(--measure);
+}
+.quote p {
+  font-family: var(--serif);
+  font-size: var(--fs-lg);
+  line-height: 1.6;
+  margin: 0;
+}
+.quote p + p { margin-top: 1rem; }
+.quote .label {
+  display: block;
+  font-family: var(--sans);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--disclosed);
+  margin-bottom: 0.85rem;
+}
+
+.callout {
+  margin: 1.75rem 0;
+  padding: 1.25rem 1.5rem;
+  background: var(--verified-bg);
+  border-left: 3px solid var(--verified);
+  max-width: var(--measure);
+}
+.callout > :last-child { margin-bottom: 0; }
+.callout p { font-size: var(--fs-sm); }
+
+.summary {
+  margin: 1.5rem 0 0;
+  padding: 2rem 0 0;
+  border-top: 2px solid var(--ink);
+  max-width: var(--measure);
+}
+.summary p {
+  font-family: var(--serif);
+  font-size: clamp(1.125rem, 2.4vw, 1.3125rem);
+  line-height: 1.58;
+  margin: 0;
+}
+
+footer {
+  margin-top: 5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  font-size: var(--fs-sm);
+  color: var(--ink-faint);
+  max-width: var(--measure);
+}
+footer code { font-size: 0.85em; }
+</style>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">Antique National School · Numetrail</p>
+  <h1>Engine &amp; Stack</h1>
+  <p class="standfirst">The technology the app is built on, and the complete source of the engine that decides which math problem a student sees next.</p>
+
+  <dl class="facts">
+    <div class="fact"><dt>Package</dt><dd>numetrail</dd></div>
+    <div class="fact"><dt>Application ID</dt><dd>ph.school.numetrail</dd></div>
+    <div class="fact"><dt>Version</dt><dd>1.0.0+2</dd></div>
+    <div class="fact"><dt>Commit</dt><dd>bf235f6</dd></div>
+  </dl>
+</header>
+
+<div class="sec">
+  <div class="rail">§ 1</div>
+  <div class="col">
+    <h2>Tech stack</h2>
+    <p>Numetrail is a native Android application written in <strong>Dart</strong> on the <strong>Flutter</strong> framework. It is offline-first: all content ships inside the app package, and all progress is stored on the device.</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Layer</th><th>Technology</th><th>Role in the app</th></tr></thead>
+        <tbody>
+          <tr><td>Framework</td><td><code>Flutter 3.24+</code></td><td>Cross-platform UI, Skia rendering</td></tr>
+          <tr><td>Language</td><td><code>Dart 3.5+</code></td><td>Sound null safety</td></tr>
+          <tr><td>State management</td><td><code>flutter_riverpod</code></td><td>Player, session, and statistics state</td></tr>
+          <tr><td>Navigation</td><td><code>go_router</code></td><td>Screen routing</td></tr>
+          <tr><td>Local storage</td><td><code>hive</code> / <code>hive_flutter</code></td><td>On-device progress, no server</td></tr>
+          <tr><td>Math rendering</td><td><code>flutter_math_fork</code></td><td>Renders mathematical notation natively</td></tr>
+          <tr><td>Graphics</td><td><code>flutter_svg</code>, <code>CustomPainter</code></td><td>Maze rendering, glyphs, mascot</td></tr>
+          <tr><td>Research export</td><td><code>csv</code>, <code>share_plus</code>, <code>path_provider</code></td><td>Attempt log → CSV → share sheet</td></tr>
+          <tr><td>Lesson videos</td><td><code>youtube_player_flutter</code></td><td>Embedded instructional videos</td></tr>
+          <tr><td>Sign-in (optional)</td><td><code>supabase_flutter</code></td><td>Google login; guest mode fully supported</td></tr>
+          <tr><td>Audio</td><td><code>audioplayers</code></td><td>Background music, sound effects</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The full declaration, verbatim:</p>
+    <figure class="listing">
+<figcaption><span class="path">pubspec.yaml</span><span class="ln">dependencies</span></figcaption>
+<pre><code>environment:
+  sdk: ^3.5.0
+  flutter: "&gt;=3.24.0"
+
+dependencies:
+  flutter_riverpod: ^2.5.1          # state management
+  go_router: ^14.6.1                # navigation
+  hive: ^2.2.3                      # on-device storage
+  hive_flutter: ^1.1.0
+  flutter_math_fork: ^0.7.4         # math notation rendering
+  flutter_svg: ^2.0.10+1            # vector glyphs
+  flutter_animate: ^4.5.0           # animation
+  csv: ^6.0.0                       # research data export
+  share_plus: ^10.1.2
+  path_provider: ^2.1.5
+  youtube_player_flutter: ^9.1.1    # lesson videos
+  url_launcher: ^6.3.0
+  supabase_flutter: ^2.8.0          # optional Google sign-in
+  app_links: ^7.0.0
+  audioplayers: ^6.1.0              # music and sound effects
+
+dev_dependencies:
+  flutter_test: { sdk: flutter }
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.1
+  flutter_native_splash: ^2.4.4</code></pre>
+</figure>
+
+    <div class="callout">
+      <p>There is no AI or machine-learning library anywhere in this list, and no model file in the app bundle. Every math problem is authored in advance and bundled as data — the engine below only <em>chooses</em> among them.</p>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="rail">§ 2</div>
+  <div class="col">
+    <h2>The problem engine</h2>
+    <p>This is the complete file — 86 lines, reproduced without omission. <code>pickNextProblem</code> is the only path by which a math problem reaches a student.</p>
+    <figure class="listing">
+<figcaption><span class="path">lib/core/game/problem_engine.dart</span><span class="ln">complete file</span></figcaption>
+<pre><code>import 'dart:math' as math;
+
+import '../types/problem.dart';
+
+/// Picks the next problem from a pool, avoiding repeats from `recentIds` and
+/// preferring a target difficulty when one is requested.
+///
+/// Selection rules, in priority order:
+/// 1. The pool is pre-filtered by the optional [skillFilter] (list of skill
+///    tags, e.g. ['ops.add','ops.subtract']), [idPrefix], and
+///    [difficultyBand] (`(min, max)`). Any combination is supported.
+/// 2. Problems whose id appears in `recentIds` are dropped — unless that would
+///    leave the pool empty, in which case `recentIds` is ignored.
+/// 3. If [preferredDifficulty] is given (1, 2, or 3), prefer problems of that
+///    difficulty. If none match, walk outward by ±1, then ±2, before falling
+///    back to a uniform pick over the recent-filtered remainder.
+/// 4. Otherwise pick uniformly at random.
+///
+/// An optional [random] can be injected for deterministic tests.
+///
+/// Returns `null` only if the (filtered) pool is empty.
+Problem? pickNextProblem({
+  required List&lt;Problem&gt; pool,
+  Iterable&lt;String&gt; recentIds = const &lt;String&gt;[],
+  int? preferredDifficulty,
+  List&lt;String&gt;? skillFilter,
+  String? idPrefix,
+  (int, int)? difficultyBand,
+  math.Random? random,
+}) {
+  if (pool.isEmpty) return null;
+
+  // ---- Pre-filter the pool by level-scoped knobs -----------------------
+  Iterable&lt;Problem&gt; filteredIt = pool;
+  if (skillFilter != null &amp;&amp; skillFilter.isNotEmpty) {
+    filteredIt = filteredIt.where((p) =&gt; skillFilter.contains(p.skill.tag));
+  }
+  if (idPrefix != null &amp;&amp; idPrefix.isNotEmpty) {
+    filteredIt = filteredIt.where((p) =&gt; p.id.startsWith(idPrefix));
+  }
+  if (difficultyBand != null) {
+    final (lo, hi) = difficultyBand;
+    filteredIt = filteredIt.where(
+      (p) =&gt; p.difficulty &gt;= lo &amp;&amp; p.difficulty &lt;= hi,
+    );
+  }
+  final filtered = filteredIt.toList(growable: false);
+  if (filtered.isEmpty) return null;
+
+  final rng = random ?? math.Random();
+  final recent = recentIds.toSet();
+
+  final candidates = filtered.where((p) =&gt; !recent.contains(p.id)).toList();
+  final source = candidates.isEmpty ? filtered : candidates;
+
+  if (preferredDifficulty != null) {
+    // Walk outward from the target — exact match first, then ±1, then ±2.
+    for (final delta in const &lt;int&gt;[0, 1, -1, 2, -2]) {
+      final d = preferredDifficulty + delta;
+      if (d &lt; 1 || d &gt; 3) continue;
+      final matching = source.where((p) =&gt; p.difficulty == d).toList();
+      if (matching.isNotEmpty) {
+        return matching[rng.nextInt(matching.length)];
+      }
+    }
+  }
+
+  return source[rng.nextInt(source.length)];
+}
+
+/// Maps a 0-indexed checkpoint position to the difficulty the picker should
+/// prefer. Earlier checkpoints serve as confidence-building warm-ups; the
+/// final checkpoint is the hardest. Used by [PlayScreen] when picking the
+/// next pair of problems for a junction.
+///
+/// Index → difficulty:
+///   0–1 → 1 (warm-up)
+///   2–3 → 2 (build)
+///     4 → 3 (final test)
+///
+/// Anything beyond 4 saturates at 3.
+int difficultyForCheckpoint(int checkpointIndex) {
+  if (checkpointIndex &lt;= 1) return 1;
+  if (checkpointIndex &lt;= 3) return 2;
+  return 3;
+}</code></pre>
+</figure>
+
+    <h3>What it does, in four steps</h3>
+    <ol>
+      <li><strong>Filters</strong> the pool by the level's skill tags, id prefix, and difficulty band.</li>
+      <li><strong>Drops</strong> problems the student has seen recently — a rolling window of the last 15 item IDs — unless that would empty the pool.</li>
+      <li><strong>Prefers</strong> the target difficulty, walking outward ±1 then ±2 if nothing matches exactly.</li>
+      <li><strong>Picks uniformly at random</strong> from what remains, and returns a problem that already existed in the bundled JSON.</li>
+    </ol>
+    <p>The <code>random</code> parameter accepts a seeded generator, so the whole engine is deterministic under test.</p>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="rail">§ 3</div>
+  <div class="col">
+    <h2>Where it is called</h2>
+    <p>The maze screen calls the engine once per junction, drawing one problem for the correct exit, one for the decoy dead-end, and one for the alternate exit — all at the same target difficulty, so a student cannot skim for the easier-looking door.</p>
+    <figure class="listing">
+<figcaption><span class="path">lib/features/play/play_screen.dart</span><span class="ln">lines 385–418</span></figcaption>
+<pre><code>  void _generateProblems() {
+    final level = _level;
+    if (level == null) return;
+    final room = _currentRoom;
+    final pool = ContentLoader.instance.problemPool(level.problemPool);
+    final target = difficultyForCheckpoint(_currentRoomIdx);
+    final correct = pickNextProblem(
+      pool: pool,
+      recentIds: _recentProblemIds,
+      preferredDifficulty: target,
+      skillFilter: level.skillFilter,
+      idPrefix: level.idPrefix,
+      difficultyBand: level.difficultyBand,
+    );
+    if (correct == null) return;
+    final usedIds = &lt;String&gt;[..._recentProblemIds, correct.id];
+    final decoy = pickNextProblem(
+      pool: pool,
+      recentIds: usedIds,
+      preferredDifficulty: target,
+      skillFilter: level.skillFilter,
+      idPrefix: level.idPrefix,
+      difficultyBand: level.difficultyBand,
+    );
+    if (decoy != null) usedIds.add(decoy.id);
+
+    Problem? altExit;
+    if (room?.altExit != null) {
+      altExit = pickNextProblem(
+        pool: pool,
+        recentIds: usedIds,
+        preferredDifficulty: target,
+        skillFilter: level.skillFilter,
+        idPrefix: level.idPrefix,</code></pre>
+</figure>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="rail">§ 4</div>
+  <div class="col">
+    <h2>What feeds the engine</h2>
+
+    <h3>The content loader</h3>
+    <p>Problem pools are read out of the app bundle once at startup and cached in memory. <code>rootBundle.loadString</code> reads a file packaged inside the APK — there is no network call.</p>
+    <figure class="listing">
+<figcaption><span class="path">lib/core/content/content_loader.dart</span><span class="ln">lines 44–79</span></figcaption>
+<pre><code>  Future&lt;void&gt; load() async {
+    for (final id in _levelIds) {
+      if (_levels.containsKey(id)) continue;
+      final path = 'assets/content/levels/level_$id.json';
+      try {
+        final raw = await rootBundle.loadString(path);
+        final json = jsonDecode(raw) as Map&lt;String, dynamic&gt;;
+        final level = Level.fromJson(json);
+        _levels[level.id] = level;
+      } catch (e) {
+        // Surface the failure so a malformed level JSON shows up in
+        // `flutter logs` instead of silently rendering an empty maze.
+        debugPrint('ContentLoader: failed to load $path: $e');
+      }
+    }
+
+    for (final poolName in _poolNames) {
+      if (_pools.containsKey(poolName)) continue;
+      final path = 'assets/content/problems/$poolName.json';
+      try {
+        final raw = await rootBundle.loadString(path);
+        final list = jsonDecode(raw) as List&lt;dynamic&gt;;
+        _pools[poolName] = list
+            .map((e) =&gt; Problem.fromJson(e as Map&lt;String, dynamic&gt;))
+            .toList();
+      } catch (e) {
+        // Surface the failure so a malformed problem JSON shows up in
+        // `flutter logs` instead of silently shipping a pool of zero.
+        debugPrint('ContentLoader: failed to load $path: $e');
+      }
+    }
+
+    if (kDebugMode) {
+      _validate();
+    }
+  }</code></pre>
+</figure>
+
+    <h3>A problem, as stored</h3>
+    <p>140 items across five pools, all hand-authored. This is the first entry in the addition pool, unmodified:</p>
+    <figure class="listing">
+<figcaption><span class="path">assets/content/problems/basic_ops_grade7.json</span><span class="ln">first entry</span></figcaption>
+<pre><code>{
+  "id": "ops-add-001",
+  "skill": "ops.add",
+  "difficulty": 1,
+  "prompt": "7 + 5 = ?",
+  "type": "numeric",
+  "answer": 12,
+  "hint": "Start at 7 and count up 5 more.",
+  "explanation": "Start at 7. Count up five times: 8, 9, 10, 11, 12. So 7 + 5 = 12. If you have 7 candies and a friend gives you 5 more, you have 12 candies."
+}</code></pre>
+</figure>
+
+    <h3>A level, as configured</h3>
+    <p>Each level declares which skills and difficulties the engine may draw from, plus its room graph and canvas coordinates:</p>
+    <figure class="listing">
+<figcaption><span class="path">assets/content/levels/level_11.json</span><span class="ln">complete file</span></figcaption>
+<pre><code>{
+  "id": 11,
+  "name": "Sunny Steps",
+  "topic": "add_subtract_easy",
+  "glyph": "+",
+  "problemPool": "basic_ops_grade7",
+  "groupId": "as",
+  "skillFilter": ["ops.add", "ops.subtract"],
+  "difficultyMin": 1,
+  "difficultyMax": 2,
+  "canvas": { "width": 1650, "height": 1200 },
+  "rooms": [
+    {"id":"start","x":810,"y":1080,"isStart":true,"exits":["j1"],"correctExit":"j1","altExit":{"dx":225,"dy":0},"decoy":{"dx":0,"dy":-195}},
+    {"id":"j1","x":330,"y":900,"exits":["j2"],"correctExit":"j2","altExit":{"dx":-270,"dy":60},"decoy":{"dx":195,"dy":75}},
+    {"id":"j2","x":480,"y":660,"exits":["j3"],"correctExit":"j3","altExit":{"dx":-270,"dy":45},"decoy":{"dx":60,"dy":300}},
+    {"id":"j3","x":1080,"y":570,"exits":["j4"],"correctExit":"j4","altExit":{"dx":300,"dy":45},"decoy":{"dx":60,"dy":300}},
+    {"id":"j4","x":360,"y":360,"exits":["j5"],"correctExit":"j5","altExit":{"dx":-270,"dy":45},"decoy":{"dx":-45,"dy":300}},
+    {"id":"j5","x":1230,"y":240,"exits":["exit"],"correctExit":"exit","altExit":{"dx":270,"dy":45},"decoy":{"dx":60,"dy":300}},
+    {"id":"exit","x":810,"y":90,"isExit":true,"exits":[]}
+  ]
+}</code></pre>
+</figure>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="rail">§ 5</div>
+  <div class="col">
+    <h2>The distractor generator</h2>
+    <p>In Trail Run, numeric problems appear as three tappable tiles. The two wrong tiles are computed from the correct answer by a fixed arithmetic rule — off-by-one, sign-flip, off-by-ten — chosen because those mirror the mistakes students actually make.</p>
+    <figure class="listing">
+<figcaption><span class="path">lib/core/game/sprint_choices.dart</span><span class="ln">complete file</span></figcaption>
+<pre><code>import 'dart:math' as math;
+
+import '../types/problem.dart';
+
+/// Builds the three answer tiles for a Trail Run problem: the correct answer
+/// plus two distractors, shuffled.
+///
+/// Multiple-choice problems reuse their own `choices`. Numeric problems (the
+/// bulk of the ERUNT pool) get plausible near-miss distractors — off-by-one,
+/// off-by-ten, and sign-flip — because those mirror the mistakes a kid actually
+/// makes, so a wrong tap reflects a real error rather than random noise.
+///
+/// Pass a seeded [random] for deterministic output (tests, replays).
+List&lt;String&gt; sprintChoicesFor(Problem problem, {math.Random? random}) {
+  final rng = random ?? math.Random();
+  final answer = problem.answer.toString();
+
+  if (problem.type == 'multiple-choice' &amp;&amp;
+      problem.choices != null &amp;&amp;
+      problem.choices!.isNotEmpty) {
+    return _fromChoices(answer, problem.choices!, rng);
+  }
+  return _numericChoices(answer, problem.answer, rng);
+}
+
+List&lt;String&gt; _fromChoices(
+    String answer, List&lt;String&gt; choices, math.Random rng) {
+  final others = choices.where((c) =&gt; c != answer).toList()..shuffle(rng);
+  final picked = &lt;String&gt;{answer, ...others.take(2)}.toList();
+  picked.shuffle(rng);
+  return picked;
+}
+
+List&lt;String&gt; _numericChoices(
+    String answer, Object? rawAnswer, math.Random rng) {
+  final n = (rawAnswer is num) ? rawAnswer.toInt() : int.tryParse(answer);
+  if (n == null) {
+    // Non-numeric answer with no choices — degrade gracefully rather than crash.
+    return &lt;String&gt;[answer];
+  }
+  // Candidate near-misses, in rough order of pedagogical plausibility.
+  final candidates = &lt;int&gt;[
+    n + 1,
+    n - 1,
+    if (n != 0) -n,
+    n + 2,
+    n - 2,
+    n + 10,
+    n - 10,
+  ];
+  final distractors = &lt;int&gt;[];
+  for (final c in candidates) {
+    if (c == n || distractors.contains(c)) continue;
+    distractors.add(c);
+  }
+  distractors.shuffle(rng);
+  final tiles = &lt;String&gt;[
+    answer,
+    ...distractors.take(2).map((d) =&gt; d.toString()),
+  ];
+  tiles.shuffle(rng);
+  return tiles;
+}</code></pre>
+</figure>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="rail">§ 6</div>
+  <div class="col">
+    <h2>Ownership markers</h2>
+    <p>Identifiers unique to this project, checkable anywhere in the repository:</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Marker</th><th>Value</th><th>Location</th></tr></thead>
+        <tbody>
+          <tr><td>Dart package name</td><td><code>numetrail</code></td><td><code>pubspec.yaml:1</code></td></tr>
+          <tr><td>Description</td><td>“Grade 7 numeracy maze — Cartographer's Codex. Antique National School research artifact.”</td><td><code>pubspec.yaml:2</code></td></tr>
+          <tr><td>Android application ID</td><td><code>ph.school.numetrail</code></td><td><code>android/app/build.gradle.kts:39</code></td></tr>
+          <tr><td>Android namespace</td><td><code>ph.school.numetrail.numetrail</code></td><td><code>android/app/build.gradle.kts:23</code></td></tr>
+          <tr><td>Test imports</td><td><code>package:numetrail/…</code></td><td>all 32 test files</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="listing">
+<figcaption><span class="path">android/app/src/main/kotlin/ph/school/numetrail/numetrail/MainActivity.kt</span><span class="ln">complete file</span></figcaption>
+<pre><code>package ph.school.numetrail.numetrail
+
+import io.flutter.embedding.android.FlutterActivity
+
+class MainActivity : FlutterActivity()</code></pre>
+</figure>
+    <p><code>ph.school.numetrail</code> is a reverse-DNS identifier chosen by the team. It is globally unique on the Play Store and cannot be shared with any other app.</p>
+
+    <footer>
+      <p>Every listing on this page is reproduced verbatim from the Numetrail repository at commit <code>bf235f6</code>. The source files were read directly from the working tree when this page was generated.</p>
+    </footer>
+  </div>
+</div>
+
+</div>
