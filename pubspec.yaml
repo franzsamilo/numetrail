@@ -24,6 +24,7 @@ dependencies:
 
   # Phase B: video lesson gate
   youtube_player_flutter: ^9.1.1
+  url_launcher: ^6.3.0
 
   # Phase C: Supabase auth + Google login
   supabase_flutter: ^2.8.0

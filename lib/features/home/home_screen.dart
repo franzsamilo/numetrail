@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart'
+    show Colors, Dialog, Icons, Navigator, showDialog;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -192,6 +194,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     label: 'Review Mistakes',
                     onTap: () => context.go('/reflection'),
                   ).animate().fadeIn(delay: 640.ms, duration: 400.ms),
+                  const SizedBox(height: AppSpace.xxs),
+                  _NumberedAction(
+                    number: '06',
+                    label: 'Replay Lesson Videos',
+                    onTap: () => _showReplayDialog(context),
+                  ).animate().fadeIn(delay: 700.ms, duration: 400.ms),
                   const SizedBox(height: AppSpace.xxs),
 
                   // -------- Teacher section divider --------
@@ -714,6 +722,159 @@ class _TrophySlot extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+void _showReplayDialog(BuildContext context) {
+  showDialog<void>(
+    context: context,
+    builder: (BuildContext dialogContext) {
+      return Dialog(
+        backgroundColor: Colors.transparent,
+        child: Container(
+          padding: const EdgeInsets.all(24),
+          decoration: BoxDecoration(
+            color: AppColors.canvas,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: AppColors.canvasLine, width: 2),
+            boxShadow: const <BoxShadow>[
+              BoxShadow(
+                color: Color(0x261A1410),
+                blurRadius: 16,
+                offset: Offset(0, 8),
+              ),
+            ],
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: <Widget>[
+                  Text(
+                    'REPLAY LESSONS',
+                    style: AppText.monoLabel,
+                  ),
+                  GestureDetector(
+                    onTap: () => Navigator.of(dialogContext).pop(),
+                    behavior: HitTestBehavior.opaque,
+                    child: Container(
+                      padding: const EdgeInsets.all(4),
+                      child: Icon(Icons.close,
+                          color: AppColors.textOnCanvasDim, size: 20),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'Select a Video Lesson',
+                style: AppText.headlineSmall,
+              ),
+              const SizedBox(height: 6),
+              Text(
+                'Rewatch concept videos anytime. Replaying will not lock out your completed levels.',
+                style: AppText.body.copyWith(
+                  color: AppColors.textOnCanvasDim,
+                  fontSize: 13,
+                ),
+              ),
+              const SizedBox(height: 20),
+              _ReplayOptionTile(
+                title: 'Add & Subtract',
+                subtitle: 'Single explainer for addition & subtraction',
+                onTap: () {
+                  Navigator.of(dialogContext).pop();
+                  context.go('/lesson/as');
+                },
+              ),
+              const SizedBox(height: 12),
+              _ReplayOptionTile(
+                title: 'Multiply & Divide',
+                subtitle: 'Single explainer for multiplication & division',
+                onTap: () {
+                  Navigator.of(dialogContext).pop();
+                  context.go('/lesson/md');
+                },
+              ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
+}
+
+class _ReplayOptionTile extends StatelessWidget {
+  const _ReplayOptionTile({
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        decoration: BoxDecoration(
+          color: AppColors.paper,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: AppColors.canvasLine, width: 1),
+        ),
+        child: Row(
+          children: <Widget>[
+            Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: AppColors.coral.withValues(alpha: 0.15),
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(
+                Icons.play_arrow_rounded,
+                color: AppColors.coral,
+                size: 22,
+              ),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    title,
+                    style: AppText.monoLabel.copyWith(
+                      color: AppColors.textOnPaper,
+                      fontSize: 14,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    subtitle,
+                    style: AppText.body.copyWith(
+                      color: AppColors.textOnCanvasDim,
+                      fontSize: 12,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Icon(
+              Icons.chevron_right_rounded,
+              color: AppColors.textOnCanvasDim,
+              size: 20,
+            ),
+          ],
+        ),
       ),
     );
   }

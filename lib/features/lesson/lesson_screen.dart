@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart' as yt;
 
 import '../../core/content/lesson_videos.dart';
@@ -15,16 +16,16 @@ import '../../ui/painters/cartoon_backdrop.dart';
 import '../../ui/widgets/back_link.dart';
 import '../../ui/widgets/brass_button.dart';
 
-/// Video lesson screen — shown before each maze level.
+/// Video lesson screen — shown before each maze level or on replay.
 ///
-/// Plays the YouTube clip mapped to [levelId] in `kLessonVideos`. The
-/// Continue button is locked until either:
+/// Plays the YouTube clip mapped to [group] in `kGroupLessons`. The
+/// Continue button is locked for first-time viewers until either:
 /// - the player has watched ≥ 90% of the video, or
-/// - `onEnded` fires.
+/// - `onEnded` fires, or
+/// - the user opens the video on external YouTube app/browser.
 ///
-/// Once the threshold is hit, the level is recorded in
-/// `PlayerState.lessonsWatched` and the Continue button enables. The router
-/// uses that field to skip this screen on subsequent plays.
+/// On replay (already watched), the Continue button remains enabled permanently,
+/// ensuring replaying never locks out the levels or game progress.
 class LessonScreen extends ConsumerStatefulWidget {
   const LessonScreen({super.key, required this.group});
 
@@ -40,6 +41,8 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
   Timer? _progressPoll;
   bool _unlocked = false;
   bool _ready = false;
+  bool _isReplay = false;
+  bool _hasError = false;
 
   static const double _unlockThreshold = 0.9;
 
@@ -48,10 +51,11 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     super.initState();
     final videoId = lessonVideoForGroup(widget.group);
 
-    // If the player has already watched this group's lesson, unlock now.
+    // If the player has already watched this group's lesson, unlock now & mark as replay mode.
     final alreadyWatched =
         ref.read(playerProvider).groupsLessonsWatched.contains(widget.group);
     _unlocked = alreadyWatched;
+    _isReplay = alreadyWatched;
 
     if (videoId != null) {
       _controller = yt.YoutubePlayerController(
@@ -61,6 +65,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
           mute: false,
           enableCaption: true,
           forceHD: false,
+          useHybridComposition: true,
         ),
       );
       _controller!.addListener(_onPlayerEvent);
@@ -73,6 +78,18 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
   void _onPlayerEvent() {
     final c = _controller;
     if (c == null) return;
+
+    if (c.value.hasError) {
+      if (!_hasError) {
+        setState(() {
+          _hasError = true;
+          _unlocked = true;
+        });
+        _markWatched();
+      }
+      return;
+    }
+
     if (!c.value.isReady) return;
     if (!_ready) setState(() => _ready = true);
 
@@ -98,9 +115,29 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
   }
 
   void _markWatched() {
-    if (_unlocked) return;
+    if (_unlocked &&
+        ref.read(playerProvider).groupsLessonsWatched.contains(widget.group)) {
+      return;
+    }
     ref.read(playerProvider.notifier).markGroupLessonWatched(widget.group);
-    setState(() => _unlocked = true);
+    if (mounted) {
+      setState(() => _unlocked = true);
+    }
+  }
+
+  Future<void> _openExternalYouTube(String videoId) async {
+    final uri = Uri.parse('https://www.youtube.com/watch?v=$videoId');
+    try {
+      if (await canLaunchUrl(uri)) {
+        await launchUrl(uri, mode: LaunchMode.externalApplication);
+      } else {
+        final webUri = Uri.parse('https://youtu.be/$videoId');
+        await launchUrl(webUri, mode: LaunchMode.externalApplication);
+      }
+    } catch (e) {
+      debugPrint('[LessonScreen] Failed to launch external YouTube: $e');
+    }
+    _markWatched();
   }
 
   @override
@@ -116,20 +153,26 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     final videoId = lessonVideoForGroup(widget.group);
     final title = lessonTitleForGroup(widget.group);
 
-    // No video: skip the YoutubePlayerBuilder entirely — it can't accept a
-    // null controller, and the placeholder doesn't need any player chrome.
+    // No video registered: skip player chrome.
     if (videoId == null || _controller == null) {
       return _buildShell(
         videoBlock: _MissingVideoPlaceholder(group: widget.group),
         title: title,
+        videoId: videoId,
       );
     }
 
-    // `YoutubePlayerBuilder` is the only way to get a working fullscreen
-    // toggle out of `youtube_player_flutter` — the bare `YoutubePlayer`
-    // widget doesn't handle the orientation change. When the user taps
-    // the fullscreen button (added via topActions below), the player
-    // takes over the entire screen until they tap it again.
+    // Embed error fallback
+    if (_hasError) {
+      return _buildShell(
+        videoBlock: _EmbedErrorPlaceholder(
+          onOpenYouTube: () => _openExternalYouTube(videoId),
+        ),
+        title: title,
+        videoId: videoId,
+      );
+    }
+
     return yt.YoutubePlayerBuilder(
       player: yt.YoutubePlayer(
         controller: _controller!,
@@ -141,9 +184,6 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
           bufferedColor: AppColors.cream100,
           backgroundColor: AppColors.canvasLine,
         ),
-        // Top-right cluster: just a fullscreen toggle — keeps the player
-        // chrome minimal for younger players while still letting them
-        // expand the video when they want a bigger screen.
         topActions: <Widget>[
           const Spacer(),
           GestureDetector(
@@ -172,11 +212,16 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
           ),
         ),
         title: title,
+        videoId: videoId,
       ),
     );
   }
 
-  Widget _buildShell({required Widget videoBlock, required String title}) {
+  Widget _buildShell({
+    required Widget videoBlock,
+    required String title,
+    required String? videoId,
+  }) {
     return Container(
       color: AppColors.canvas,
       child: Stack(
@@ -188,23 +233,77 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
-                  BackLink(
-                    label: '←  back to levels',
-                    onTap: () => context.go('/codex'),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: <Widget>[
+                      BackLink(
+                        label: '←  back to levels',
+                        onTap: () => context.go('/codex'),
+                      ),
+                      if (_isReplay)
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: AppColors.success.withValues(alpha: 0.15),
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(
+                                color:
+                                    AppColors.success.withValues(alpha: 0.5)),
+                          ),
+                          child: Text(
+                            'REPLAY MODE · UNLOCKED',
+                            style: AppText.monoLabel.copyWith(
+                              color: AppColors.success,
+                              fontSize: 10,
+                            ),
+                          ),
+                        ),
+                    ],
                   ),
                   const SizedBox(height: 14),
                   Text(
                     'LESSON · ${widget.group.toUpperCase()}',
                     style: AppText.monoLabel,
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 4),
                   Text(title, style: AppText.headlineSmall),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 14),
                   Expanded(child: Center(child: videoBlock)),
+                  if (videoId != null && !_hasError) ...<Widget>[
+                    const SizedBox(height: 8),
+                    Center(
+                      child: GestureDetector(
+                        onTap: () => _openExternalYouTube(videoId),
+                        behavior: HitTestBehavior.opaque,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 12, vertical: 6),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              Icon(Icons.open_in_new,
+                                  size: 14, color: AppColors.textOnCanvasDim),
+                              const SizedBox(width: 6),
+                              Text(
+                                'Watch on YouTube App / Browser',
+                                style: AppText.monoLabel.copyWith(
+                                  color: AppColors.textOnCanvasDim,
+                                  fontSize: 11,
+                                  decoration: TextDecoration.underline,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 14),
                   _ContinueBlock(
                     unlocked: _unlocked,
                     group: widget.group,
+                    isReplay: _isReplay,
                   ),
                 ],
               ),
@@ -250,15 +349,60 @@ class _MissingVideoPlaceholder extends StatelessWidget {
   }
 }
 
-class _ContinueBlock extends StatelessWidget {
-  const _ContinueBlock({required this.unlocked, required this.group});
+class _EmbedErrorPlaceholder extends StatelessWidget {
+  const _EmbedErrorPlaceholder({required this.onOpenYouTube});
 
-  final bool unlocked;
-  final String group;
+  final VoidCallback onOpenYouTube;
 
   @override
   Widget build(BuildContext context) {
-    final label = unlocked ? 'Pick a Level →' : 'Watch the lesson first';
+    return Container(
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        color: AppColors.canvasMuted,
+        border: Border.all(color: AppColors.canvasLine, width: 1),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Text(
+            'YouTube Embed Unavailable',
+            style: AppText.headlineSmall.copyWith(fontSize: 20),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 8),
+          Text(
+            "The embedded player couldn't load on this device or network. Tap below to watch directly on YouTube.",
+            style: AppText.body.copyWith(color: AppColors.textOnCanvasDim),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 16),
+          BrassButton(
+            label: 'Open YouTube Video ↗',
+            onPressed: onOpenYouTube,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ContinueBlock extends StatelessWidget {
+  const _ContinueBlock({
+    required this.unlocked,
+    required this.group,
+    required this.isReplay,
+  });
+
+  final bool unlocked;
+  final String group;
+  final bool isReplay;
+
+  @override
+  Widget build(BuildContext context) {
+    final label = isReplay
+        ? 'Back to Levels →'
+        : (unlocked ? 'Pick a Level →' : 'Watch the lesson first');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[

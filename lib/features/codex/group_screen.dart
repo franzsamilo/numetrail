@@ -126,6 +126,41 @@ class GroupScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: 22),
 
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: <Widget>[
+                      Text(
+                        'LEVELS',
+                        style: AppText.monoLabel,
+                      ),
+                      GestureDetector(
+                        onTap: () {
+                          HapticFeedback.selectionClick();
+                          context.go('/lesson/$groupId');
+                        },
+                        behavior: HitTestBehavior.opaque,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: AppColors.paper,
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(
+                                color: AppColors.canvasLine, width: 1),
+                          ),
+                          child: Text(
+                            '🎬  Replay Lesson',
+                            style: AppText.monoLabel.copyWith(
+                              color: AppColors.coral,
+                              fontSize: 11,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ).animate().fadeIn(delay: 200.ms),
+                  const SizedBox(height: 14),
+
                   for (var i = 0; i < ids.length; i++) ...<Widget>[
                     _SubLevelTile(
                       id: ids[i],
